@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#421d2c">
+<title>GiftSurat — Kado Kecil, Rasa yang Besar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --wine:#4a2031;--wine2:#351521;--rose:#bd7185;--pink:#f2dce0;--cream:#fff8f0;
+  --gold:#d9ad68;--ink:#382631;--muted:#8c7780;--line:#ead9dc;--white:#fffdfb;
+  --shadow:0 18px 55px #35152118
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fffaf7;color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.serif{font-family:"Playfair Display",serif}
+.script{font-family:"Caveat",cursive}
+
+/* ===== ORIGINAL GIFTSURAT STYLES (PRESERVED) ===== */
+.topbar{height:76px;background:#421d2c;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);position:sticky;top:0;z-index:20;box-shadow:0 4px 25px #24101b22}
+.brand{font:italic 30px "Playfair Display";color:#f6d9df;text-decoration:none;letter-spacing:-1px}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;align-items:center}
+nav button{background:transparent;color:#f5e6e9;padding:11px 16px;border-radius:30px;font-size:13px}
+nav button.active,nav button:hover{background:#ffffff20}
+.gold-btn,.primary{background:linear-gradient(120deg,#f2d18f,#dba95f);color:#482535;padding:14px 23px;border-radius:30px;font-weight:700;box-shadow:0 8px 24px #d7a85a35}
+.hero{min-height:570px;background:radial-gradient(ellipse at 50% 80%,#78374b 0,#401a2a 45%,#2b111d 100%);color:#fff4f4;display:grid;place-items:center;text-align:center;padding:80px 20px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#d58da1;font-size:120px;opacity:.17;animation:float 7s ease-in-out infinite}
+.hero:before{left:7%;top:18%}
+.hero:after{right:9%;bottom:15%;font-size:90px;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-22px) rotate(14deg)}}
+.hero-inner{max-width:820px;position:relative;z-index:1}
+.eyebrow{display:inline-block;border:1px solid #ffffff40;background:#ffffff16;border-radius:30px;padding:10px 18px;letter-spacing:2px;font-size:11px;font-weight:700;color:#f7d9df}
+.hero h1{font:500 clamp(48px,7vw,84px)/1.08 "Playfair Display";margin:28px 0 20px}
+.hero h1 em{color:#d98da3}
+.hero p{font-size:17px;line-height:1.8;color:#e7cfd5;max-width:620px;margin:0 auto 30px}
+.hero-actions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+.text-btn{background:none;color:white;text-decoration:underline;text-underline-offset:5px;padding:12px}
+.section{max-width:1180px;margin:auto;padding:65px 22px}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:26px;flex-wrap:wrap}
+.section h2{font:500 36px "Playfair Display";margin:0 0 8px}
+.muted{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:23px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 8px 30px #44202d08}
+.feature b{display:block;margin:10px 0 5px}
+.feature .ico{font-size:26px}
+.page{display:none;min-height:75vh}
+.page.show{display:block;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gallery-top{background:linear-gradient(120deg,#f7e6e6,#fff8f0);padding:42px 22px 30px}
+.gallery-top .inner{max-width:1180px;margin:auto}
+.gallery-top h1{font:500 42px "Playfair Display";margin:0 0 8px}
+.search-wrap{display:flex;gap:10px;margin:25px 0 16px;max-width:650px}
+.search-wrap input{flex:1;border:1px solid #e4cdd2;background:#fff;border-radius:14px;padding:15px 18px;outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:30px;background:white;border:1px solid var(--line);color:#775c67;font-size:12px}
+.chip.active{background:var(--wine);color:white;border-color:var(--wine)}
+.template-grid{max-width:1180px;margin:30px auto 70px;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.template-card{background:white;border:1px solid #e6d7d9;border-radius:19px;overflow:hidden;box-shadow:0 9px 28px #4923320a;transition:.25s}
+.template-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.art{height:185px;display:grid;place-items:center;position:relative;overflow:hidden}
+.art .emoji{font-size:76px;filter:drop-shadow(0 8px 9px #0002);z-index:1;transition:transform .35s}
+.template-card:hover .art .emoji{transform:scale(1.1) rotate(-4deg)}
+.art:before,.art:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff80;width:170px;height:170px}
+.art:after{width:230px;height:230px}
+.art.envelope{background:linear-gradient(135deg,#f5cbd0,#fff0e7)}
+.art.rose{background:radial-gradient(circle,#6f243d,#170d14)}
+.art.birthday{background:linear-gradient(135deg,#f5d8b5,#b95e6e)}
+.art.scrap{background:linear-gradient(135deg,#e9d9bd,#f9eee0)}
+.art.apology{background:linear-gradient(135deg,#d9c9d5,#f8e8e8)}
+.art.friend{background:linear-gradient(135deg,#e5d5a7,#b8c9ad)}
+.art.family{background:linear-gradient(135deg,#f1d3ad,#e8a6a0)}
+.art.motivation{background:linear-gradient(135deg,#c5d5e5,#f1e4d2)}
+.art.goodbye{background:linear-gradient(135deg,#c5b3c8,#edcbd3)}
+.art.secret{background:linear-gradient(135deg,#fbe5dc,#e7b5c4)}
+.art.anniv{background:linear-gradient(135deg,#4f2035,#bd7185)}
+.art.miss{background:linear-gradient(135deg,#d2dff2,#f6e6ed)}
+.art.grad{background:linear-gradient(135deg,#2b2d42,#d9ad68)}
+.art.thanks{background:linear-gradient(135deg,#f4e2d8,#ba5370)}
+.art.wish{background:linear-gradient(135deg,#fceabb,#f8b500)}
+.card-body{padding:18px}
+.card-body h3{font:500 23px "Playfair Display";margin:0 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11px;background:#faf3f1;color:#806b72;padding:6px 10px;border-radius:30px}
+.card-actions{display:flex;gap:9px}
+.outline,.dark-btn{padding:12px 14px;border-radius:11px;flex:1;background:white;border:1px solid #e5d8da;color:var(--ink);font-weight:600;transition:.2s}
+.outline:hover{background:#fbf3f1}
+.dark-btn{background:var(--wine);color:white;border-color:var(--wine)}
+.dark-btn:hover{filter:brightness(1.1)}
+.editor-wrap{max-width:1100px;margin:40px auto 70px;padding:0 22px}
+.editor-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.editor-title h1{font:500 38px "Playfair Display";margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.step{padding:9px 14px;border-radius:30px;background:#f4e9e8;color:#856e76;font-size:12px;cursor:pointer;transition:.2s}
+.step.active{background:var(--wine);color:white}
+.editor-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 30px #49233208}
+.panel h3{font:500 24px "Playfair Display";margin:0 0 18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #e6d8da;border-radius:12px;padding:11px 14px;background:#fffdfc;outline:none;color:var(--ink)}
+.field textarea{min-height:95px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #bd71851b}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{padding:13px 8px;border:1px solid var(--line);background:#fff;border-radius:13px;text-align:center;color:var(--ink)}
+.choice.selected{border:2px solid var(--rose);background:#fff5f6}
+.choice span{display:block;font-size:25px;margin-bottom:5px}
+.editor-nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.preview-card{background:linear-gradient(145deg,#f9e9e8,#fff8ed);border-radius:18px;padding:26px;text-align:center;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:sticky;top:95px;overflow:hidden;border:1px solid var(--line)}
+.preview-card .preview-flower{font-size:48px}
+.preview-envelope{width:min(100%,330px);min-height:210px;background:#fff5df;border:1px solid #e5c99d;box-shadow:0 12px 25px #70404a20;border-radius:8px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.preview-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#efdcb9 50%,transparent 50.5%);pointer-events:none}
+.preview-envelope h4{font:500 25px "Playfair Display";margin:0 0 10px;z-index:1}
+.preview-envelope p{font:14px/1.6 "Playfair Display";z-index:1;white-space:pre-wrap;max-height:130px;overflow:auto}
+.preview-name{font-size:12px;color:#9b6b75;margin-top:15px}
+.history-wrap{max-width:1180px;margin:45px auto;padding:0 22px}
+.history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.history-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.history-card h3{font:500 22px "Playfair Display";margin:10px 0}
+.history-card .mini{height:110px;border-radius:12px;background:linear-gradient(130deg,#f4dadd,#fff1e4);display:grid;place-items:center;font-size:44px}
+.history-actions{display:flex;gap:8px;margin-top:13px}
+.history-actions button{padding:10px;border-radius:10px;flex:1;background:#f8eeee;color:var(--wine);font-weight:600}
+.history-actions button:first-child{background:var(--wine);color:white}
+.empty{text-align:center;padding:55px 20px;border:1px dashed #dec8ce;border-radius:20px;color:var(--muted)}
+.publish-wrap{max-width:900px;margin:50px auto;padding:0 22px}
+.publish-box{background:white;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.publish-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.linkbox{background:#fbf3f1;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;gap:8px;align-items:center;overflow:hidden}
+.linkbox code{font-size:12px;overflow-wrap:anywhere;flex:1}
+.copy{background:var(--wine);color:white;border-radius:9px;padding:10px 12px}
+.heart-qr{width:220px;height:220px;margin:12px auto 0;display:grid;place-items:center;position:relative;background:#fff0f2;clip-path:path("M 110 205 C 90 185 12 128 12 65 C 12 20 68 5 110 50 C 152 5 208 20 208 65 C 208 128 130 185 110 205 Z")}
+.heart-qr #qrcode{background:white;padding:12px;border-radius:8px;transform:scale(.83)}
+#qrcode img,#qrcode canvas{display:block!important;width:150px!important;height:150px!important}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#24101bc9;z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fffaf7;border-radius:22px;max-width:560px;width:100%;padding:28px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;right:17px;top:15px;background:#f4e7e7;border-radius:50%;width:34px;height:34px}
+.modal-box h2{font:500 30px "Playfair Display";margin:0 35px 12px 0}
+.modal-text{font:17px/1.8 "Playfair Display";white-space:pre-wrap;background:#fff1e9;padding:20px;border-radius:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#321622;color:white;padding:12px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:120;font-size:13px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading{position:fixed;inset:0;background:#351521;z-index:130;display:none;align-items:center;justify-content:center;color:#fff;text-align:center}
+.loading.show{display:flex}
+.loading .flower{font-size:55px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:#351521;color:#e9d5dc;text-align:center;padding:35px 20px;margin-top:50px}
+footer .brand{font-size:25px}
+.small{font-size:12px}
+
+/* ===== PHOTO UPLOADER IN EDITOR ===== */
+.photo-upload-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.photo-slot{aspect-ratio:1/1;border:1.5px dashed #d8bec4;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;background:#fff8f5;cursor:pointer}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.photo-slot .rm{position:absolute;top:5px;right:5px;background:#351521cc;color:white;width:22px;height:22px;border-radius:50%;font-size:12px;display:grid;place-items:center}
+
+/* ===== INTERACTIVE EXPERIENCE OVERLAY (LAUBLOOM STYLE) ===== */
+.exp-overlay{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:#faf0ea;color:#4f3e3b;
+  overflow:auto;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;
+}
+.exp-overlay.show{display:flex;animation:expFade .4s ease}
+@keyframes expFade{from{opacity:0}to{opacity:1}}
+.exp-topbar{
+  position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:110;pointer-events:none;
+}
+.exp-topbar button{
+  pointer-events:auto;background:#ffffffd9;backdrop-filter:blur(8px);
+  color:#5b4247;border:1px solid #ead8d2;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700;
+  box-shadow:0 4px 16px #35152112;
+}
+.exp-stage{
+  width:min(100%,440px);text-align:center;position:relative;margin:auto;padding:48px 0 28px;
+}
+.exp-pill{
+  display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#9c7c77;margin-bottom:10px;font-weight:700;
+}
+.exp-btn{
+  background:#b87484;color:white;border-radius:30px;padding:13px 28px;font-weight:700;font-size:14px;
+  box-shadow:0 8px 20px #b8748438;transition:transform .2s, background .2s;
+}
+.exp-btn:hover{transform:translateY(-2px);background:#a46070}
+.exp-btn-light{
+  background:#fffaf8;color:#5a4542;border:1px solid #e7d6d2;border-radius:30px;padding:13px 24px;font-weight:600;font-size:14px;
+  box-shadow:0 4px 12px #3515210a;transition:.2s;
+}
+.exp-btn-light:hover{background:#f7ebe8}
+
+/* Stage: PIN Pad Lock (image_a0c4ab.jpg) */
+.pin-card{
+  background:#fffaf5;border:1px solid #eedfd9;border-radius:28px;
+  padding:54px 24px 28px;position:relative;box-shadow:0 18px 45px #5e383814;
+  max-width:360px;margin:28px auto 0;
+}
+.pin-lock-icon{
+  position:absolute;top:-38px;left:50%;transform:translateX(-50%);
+  font-size:62px;filter:drop-shadow(0 8px 14px #5e383825);animation:float 4s ease-in-out infinite;
+}
+.pin-title{font:500 22px "Playfair Display";color:#5a4845;margin:0 0 18px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin-bottom:24px}
+.pin-dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #e0cec8;background:transparent;transition:.2s}
+.pin-dot.filled{background:#b87484;border-color:#b87484;transform:scale(1.15)}
+.pin-dots.shake{animation:shakeX .35s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:255px;margin:auto}
+.pin-key{
+  background:#ffffff;border:1px solid #f0e2dc;border-radius:14px;height:52px;
+  font-size:18px;font-weight:500;color:#4f3e3b;box-shadow:0 3px 10px #5e383808;transition:.15s;
+}
+.pin-key:hover{background:#fff1ec;transform:scale(1.03)}
+.pin-key:active{transform:scale(.95)}
+.pin-key.empty-k{background:transparent;border:0;box-shadow:none;pointer-events:none}
+.pin-err{color:#c94d66;font-size:12px;min-height:18px;margin-top:12px;font-weight:600}
+
+/* Stage: Wax Seal Envelope (image_97aed8.jpg) */
+.env-title{font:700 clamp(38px,8vw,50px)/1.06 "Caveat",cursive;color:#523f3c;margin:0 0 12px}
+.env-sub{font-size:14px;line-height:1.6;color:#7e6a67;max-width:300px;margin:0 auto 28px}
+.env-wrap{
+  width:min(100%,320px);height:195px;margin:0 auto;position:relative;cursor:pointer;
+  background:linear-gradient(180deg,#fdf5f3,#f7e9e6);border-radius:10px;
+  box-shadow:0 20px 45px #4e2a311e;border:1px solid #edd9d5;overflow:hidden;
+  transition:transform .3s ease;
+}
+.env-wrap:hover{transform:translateY(-4px)}
+.env-flap{
+  position:absolute;top:0;left:0;right:0;height:110px;
+  background:linear-gradient(160deg,#fff9f8,#f2dedc);
+  clip-path:polygon(0 0,100% 0,50% 92%);
+  transform-origin:top;transition:transform .6s ease;
+  box-shadow:0 4px 12px #0000000d;z-index:2;
+}
+.env-wrap.opening .env-flap{transform:rotateX(180deg)}
+.wax-seal{
+  position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:4;
+  width:78px;height:78px;border-radius:46% 54% 52% 48% / 48% 46% 54% 52%;
+  background:radial-gradient(circle at 35% 32%,#e8c2be,#c58f8c 65%,#9e6867);
+  box-shadow:inset 0 0 12px #fff8, inset -5px -6px 12px #6b383855, 0 8px 20px #5e2c2e38;
+  display:grid;place-items:center;font-size:24px;color:#fff6f5;
+  animation:pulseSeal 2.2s ease-in-out infinite;
+}
+@keyframes pulseSeal{50%{transform:translateX(-50%) scale(1.06)}}
+
+/* Stage: Whisper Cards 1/5 - 5/5 (image_98510a.jpg) */
+.paper-card{
+  background:repeating-linear-gradient(0deg,#fffaf8,#fffaf8 29px,#f3e5e2 30px);
+  border:1px solid #ecd9d5;border-radius:16px;padding:34px 26px 28px;
+  box-shadow:0 22px 50px #4c293018;position:relative;overflow:hidden;
+  transform:rotate(-1.2deg);animation:cardPop .4s ease;
+}
+@keyframes cardPop{from{opacity:0;transform:scale(.94) rotate(-3deg) translateY(14px)}to{opacity:1;transform:rotate(-1.2deg)}}
+.paper-card:after{
+  content:"🌸";position:absolute;right:12px;bottom:8px;font-size:42px;opacity:.55;pointer-events:none;
+}
+.whisper-counter{font:700 20px "Caveat",cursive;color:#bd7484;margin-bottom:14px}
+.whisper-text{font:700 clamp(28px,6.5vw,36px)/1.28 "Caveat",cursive;color:#513e3a;margin:0 0 26px;min-height:110px}
+
+/* Stage: Scroll Closed (image_99fe23.png) */
+.scroll-closed{
+  width:min(100%,330px);margin:0 auto;cursor:pointer;position:relative;
+  transition:transform .25s ease;
+}
+.scroll-closed:hover{transform:scale(1.03)}
+.scroll-roll{
+  height:36px;border-radius:20px;
+  background:linear-gradient(180deg,#fffefc 0%,#e9e1dc 65%,#cfc5bf 100%);
+  box-shadow:0 8px 18px #3f222222;position:relative;z-index:3;
+}
+.scroll-body-mini{
+  height:68px;margin:-6px 10px;
+  background:repeating-linear-gradient(0deg,#fffaf8,#fffaf8 14px,#f2e4e0 15px);
+  display:grid;place-items:center;position:relative;z-index:1;
+}
+.scroll-mini-seal{
+  width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#e8c2be,#c58f8c 70%,#9e6867);
+  box-shadow:0 4px 12px #5e2c2e33;display:grid;place-items:center;color:#fff;font-size:18px;
+}
+
+/* Stage: Scroll Open Letter (image_9a4e10.jpg) */
+.scroll-open-wrap{width:min(100%,370px);margin:0 auto;position:relative;animation:unroll .65s ease}
+@keyframes unroll{from{opacity:0;transform:scaleY(.2);transform-origin:top}to{opacity:1;transform:scaleY(1)}}
+.scroll-open-paper{
+  margin:-8px 12px 0;
+  background:repeating-linear-gradient(0deg,#fffaf8,#fffaf8 27px,#f3e5e2 28px);
+  border:1px solid #edd9d5;border-top:0;border-radius:0 0 14px 14px;
+  padding:26px 22px 24px;text-align:left;
+  box-shadow:0 22px 50px #4c293018;position:relative;
+}
+.letter-scroll-box{
+  max-height:220px;overflow-y:auto;padding-right:8px;
+  font:600 22px/1.45 "Caveat",cursive;color:#513e3a;white-space:pre-wrap;
+}
+.letter-scroll-box::-webkit-scrollbar{width:7px}
+.letter-scroll-box::-webkit-scrollbar-track{background:#f5ebe8;border-radius:8px}
+.letter-scroll-box::-webkit-scrollbar-thumb{background:#9f928f;border-radius:8px}
+
+/* Stage: Scanner (image_9d24f6.jpg) */
+.scan-box{
+  width:240px;height:215px;margin:20px auto 0;border-radius:26px;
+  background:linear-gradient(155deg,#c92c46,#8d162c);
+  border:8px solid #ffffff;box-shadow:0 20px 45px #8d162c38;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.scan-heart{
+  font-size:88px;filter:drop-shadow(0 8px 16px #3a001066);transition:transform .3s;
+}
+.scan-box.scanning .scan-heart{animation:beatScan .6s ease-in-out infinite}
+@keyframes beatScan{50%{transform:scale(1.12)}}
+.scan-beam{
+  position:absolute;left:0;right:0;height:6px;top:0;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  box-shadow:0 0 18px 6px #ffccd7;opacity:0;
+}
+.scan-box.scanning .scan-beam{opacity:1;animation:beamMove 1.1s linear infinite}
+@keyframes beamMove{0%{top:8%}100%{top:92%}}
+.scan-pill{
+  background:white;color:#8d162c;font-size:12px;font-weight:800;letter-spacing:1.4px;
+  padding:8px 18px;border-radius:30px;margin-top:8px;z-index:2;
+}
+
+/* Stage: Certificate (image_9e0e00.jpg) */
+.cert-card{
+  background:repeating-linear-gradient(0deg,#fffaf8,#fffaf8 29px,#f3e5e2 30px);
+  border:1px solid #ecd9d5;border-radius:16px;padding:30px 24px;
+  box-shadow:0 22px 50px #4c293018;position:relative;
+}
+.cert-stamp{
+  width:84px;height:84px;border-radius:50%;border:3px double #d96b7e;
+  display:grid;place-items:center;margin:16px auto;font-size:34px;color:#d96b7e;
+  transform:rotate(-8deg);background:#fff5f688;
+}
+.cert-note{
+  display:inline-block;background:#fff;border:1px solid #ecd9d5;border-radius:30px;
+  padding:7px 16px;font-size:12px;color:#8c7472;margin:10px 0 18px;
+}
+
+/* Stage: Bouquet (image_9ebe04.jpg) */
+.bouquet-visual{
+  font-size:112px;cursor:pointer;display:inline-block;
+  filter:drop-shadow(0 16px 26px #4a20312a);
+  transition:transform .2s;user-select:none;
+}
+.bouquet-visual.sway{animation:swayBouquet 1.1s ease}
+@keyframes swayBouquet{0%,100%{transform:rotate(0)}20%{transform:rotate(-11deg) scale(1.05)}50%{transform:rotate(10deg) scale(1.05)}80%{transform:rotate(-5deg)}}
+.bouquet-card{
+  background:#fffdfb;border-radius:26px;padding:26px 22px;margin-top:8px;
+  box-shadow:0 18px 45px #4c293012;border:1px solid #f0e2dc;
+}
+.mean-pill{
+  display:inline-block;background:#fffaf7;border:1px solid #eee0db;border-radius:30px;
+  padding:7px 14px;font-size:12px;color:#786461;margin:4px 3px;
+}
+
+/* Stage: Dense Flower Bloom Curtain (image_a1fb5a.jpg) */
+.flower-curtain{
+  position:fixed;inset:0;z-index:108;pointer-events:none;
+  display:none;overflow:hidden;
+  background:radial-gradient(circle,#ff9eb5 0%,#d94e6e 48%,#6b1b33 100%);
+}
+.flower-curtain.show{display:block;animation:curtainFade 2.6s ease forwards}
+@keyframes curtainFade{0%{opacity:0}18%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.bloom-item{
+  position:absolute;animation:bloomPop 1.4s ease forwards;opacity:0;
+}
+@keyframes bloomPop{0%{transform:scale(0) rotate(-30deg);opacity:0}35%{transform:scale(1.18) rotate(8deg);opacity:1}100%{transform:scale(1.05) rotate(0);opacity:1}}
+
+/* Stage: Gift Box */
+.gift-btn-wrap{cursor:pointer;display:inline-block;margin:16px 0}
+.gift-big{font-size:118px;display:inline-block;animation:bounceGift 1.8s ease-in-out infinite;filter:drop-shadow(0 16px 22px #4a203126)}
+@keyframes bounceGift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+
+/* Stage: Moments Photo Collage */
+.moments-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;
+}
+.polaroid{
+  background:white;padding:8px 8px 22px;border-radius:6px;
+  box-shadow:0 10px 25px #3d1f261c;transform:rotate(var(--rot,-2deg));
+  transition:transform .25s;
+}
+.polaroid:hover{transform:scale(1.05) rotate(0deg);z-index:2}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;display:block}
+.polaroid-ph{
+  width:100%;aspect-ratio:1/1;border-radius:3px;display:grid;place-items:center;
+  font-size:38px;background:linear-gradient(135deg,#f7d7dc,#fff1e4);
+}
+.polaroid span{display:block;font:600 15px "Caveat",cursive;color:#5f4646;margin-top:6px}
+
+@media(max-width:850px){nav{gap:0}nav button{padding:9px;font-size:11px}.template-grid,.history-grid{grid-template-columns:repeat(2,1fr)}.editor-layout{grid-template-columns:1fr}.preview-card{position:static;grid-row:1}.features{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 16px}.brand{font-size:25px}nav{width:100%;justify-content:space-between;order:2}nav button{font-size:10px;padding:8px}.topbar>.gold-btn{padding:10px 14px;font-size:12px}.hero{min-height:540px}.hero p{font-size:15px}.section{padding:48px 18px}.section h2{font-size:30px}.template-grid,.history-grid{grid-template-columns:1fr;padding:0 16px}.gallery-top h1{font-size:34px}.editor-wrap{padding:0 15px}.panel{padding:18px}.publish-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.choice-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#" onclick="go('home')">✿ Gift<span>Surat</span></a>
+<nav>
+<button id="nav-home" class="active" onclick="go('home')">HOME</button>
+<button id="nav-templates" onclick="go('templates')">TEMPLATE</button>
+<button id="nav-history" onclick="go('history')">RIWAYAT</button>
+<button onclick="openHow()">CARA KERJA</button>
+</nav>
+<button class="gold-btn" onclick="go('templates')">BUAT KADO ✦</button>
+</header>
+
+<main>
+<section id="page-home" class="page show">
+<div class="hero">
+<div class="hero-inner">
+<div class="eyebrow">✦ KADO KECIL, RASA YANG BESAR ✦</div>
+<h1>Surat kecil,<br><em>kenangan selamanya.</em></h1>
+<p>Rangkai perasaanmu menjadi hadiah digital yang istimewa. Pilih desain, tulis pesan dari hati, tambahkan bunga dan kejutan, lalu bagikan kepada seseorang yang berarti.</p>
+<div class="hero-actions"><button class="gold-btn" onclick="go('templates')">Buat surat sekarang →</button></div>
+</div>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">HADIAH DARI HATI</div><h2 class="serif">Lebih dari sekadar kata-kata.</h2><div class="muted">Buat momen sederhana terasa lebih istimewa.</div></div></div>
+<div class="features">
+<div class="feature"><div class="ico">💌</div><b>Desain yang beragam</b><span class="muted small">Setiap template punya suasana dan alur interaktifnya sendiri.</span></div>
+<div class="feature"><div class="ico">🌷</div><b>Personalisasi sesukamu</b><span class="muted small">Edit semua teks, PIN kunci, foto momen, bunga, dan hadiah.</span></div>
+<div class="feature"><div class="ico">💗</div><b>Bagikan dengan mudah</b><span class="muted small">Siapkan link surat dan QR untuk dibagikan.</span></div>
+</div>
+</div>
+</section>
+
+<section id="page-templates" class="page">
+<div class="gallery-top"><div class="inner"><div class="eyebrow" style="background:#fff;color:#8a5261;border-color:#e8d0d5">KOLEKSI HADIAH DIGITAL</div><h1 class="serif">Pilih cerita yang ingin kamu kirim.</h1><div class="muted">Temukan desain yang paling pas untuk perasaanmu — semua bisa diklik & beranimasi.</div>
+<div class="search-wrap"><input id="search" placeholder="⌕  Cari template, misalnya ulang tahun, rahasia, foto..." oninput="renderTemplates()"><button class="dark-btn" onclick="renderTemplates()">Cari</button></div>
+<div class="chips" id="filters"></div></div></div>
+<div id="templateGrid" class="template-grid"></div>
+</section>
+
+<section id="page-editor" class="page">
+<div class="editor-wrap">
+<div class="editor-title"><div><div class="muted small">RUANG KREASI / <span id="editorCrumb">TEMPLATE</span></div><h1 class="serif">Buat hadiahmu sendiri.</h1></div><button class="outline" onclick="go('templates')">← Ganti template</button></div>
+<div class="steps" id="steps"></div>
+<div class="editor-layout">
+<div class="panel" id="editorPanel"></div>
+<div class="preview-card">
+  <div class="preview-flower" id="previewFlower">🌷</div>
+  <div class="preview-envelope">
+    <h4 id="previewTitle">Untuk seseorang yang spesial</h4>
+    <p id="previewText">Ada banyak hal yang ingin kusampaikan...</p>
+  </div>
+  <div class="preview-name" id="previewName">Dengan sepenuh hati</div>
+  <button class="dark-btn" style="margin-top:16px;flex:none;padding:10px 20px;border-radius:30px" onclick="launchExperience(buildDraftPreviewItem())">✨ Coba animasi sekarang</button>
+  <div class="small muted" style="margin-top:10px">PREVIEW INTERAKTIF LENGKAP</div>
+</div>
+</div>
+<div class="editor-nav"><button class="outline" id="prevStep" onclick="changeStep(-1)">← Sebelumnya</button><button class="primary" id="nextStep" onclick="changeStep(1)">Selanjutnya →</button></div>
+</div>
+</section>
+
+<section id="page-history" class="page">
+<div class="history-wrap"><div class="section-head"><div><div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">KOLEKSI PRIBADI</div><h2 class="serif">Riwayat suratmu</h2><div class="muted">Semua karya yang pernah kamu buat tersimpan di browser ini.</div></div><button class="primary" onclick="go('templates')">＋ Buat surat</button></div><div id="historyGrid" class="history-grid"></div></div>
+</section>
+
+<section id="page-publish" class="page">
+<div class="publish-wrap"><div class="publish-box">
+<div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">SURAT SIAP DIBAGIKAN</div><h1 class="serif" style="font-size:40px;margin:16px 0 8px">Kado kamu sudah terbit!</h1><p class="muted">Simpan link dan QR ini untuk membagikan suratmu kepada orang tersayang.</p>
+<div class="publish-grid"><div><h3 class="serif">Link surat</h3><div class="linkbox"><code id="publishedLink"></code><button class="copy" onclick="copyLink()">Salin</button></div><div class="field" style="margin-top:17px"><label>Nama link / request</label><input id="slugInput" placeholder="contoh: untuk-kamu" oninput="updateSlug()"></div><p class="note">Alamat ini adalah tautan lokal/demo sampai website dipasang pada hosting dan backend publik.</p><button class="dark-btn" style="width:100%" onclick="openPublished()">Buka surat interaktif ✨</button></div>
+<div style="text-align:center"><h3 class="serif">QR Love kamu</h3><div class="heart-qr"><div id="qrcode"></div></div><p class="note">QR berpola hati dekoratif dengan kode QR di tengah agar tetap dapat dipindai.</p><button class="outline" onclick="downloadQR()">Unduh QR</button></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><button class="primary" onclick="go('history')">Lihat riwayat</button><button class="outline" onclick="go('templates')">Buat surat lainnya</button></div>
+</div></div>
+</section>
+</main>
+<footer><a class="brand" href="#" onclick="go('home')">✿ Gift<span>Surat</span></a><p class="small">Satu surat, sejuta rasa. Dibuat dengan sepenuh hati. ♡</p></footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">SECUIL RASA</div><h2 id="modalTitle">Contoh surat</h2><div id="modalContent" class="modal-text"></div><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="dark-btn" onclick="selectFromModal()">Pilih template ini</button><button class="outline" onclick="previewInteractiveFromModal()">Coba animasi</button><button class="outline" onclick="closeModal()">Tutup</button></div></div></div>
+
+<!-- FULLSCREEN INTERACTIVE EXPERIENCE (LAUBLOOM STYLE) -->
+<div class="exp-overlay" id="expOverlay">
+  <div class="exp-topbar">
+    <button onclick="closeExperience()">✕ Tutup</button>
+    <button id="expStepBadge" style="pointer-events:none;background:#fffaf7;color:#8c6e6a">1 / 8</button>
+  </div>
+  <div class="exp-stage" id="expStage"></div>
+</div>
+
+<!-- FULLSCREEN FLOWER CURTAIN (image_a1fb5a.jpg) -->
+<div class="flower-curtain" id="flowerCurtain"></div>
+
+<div class="loading" id="loading"><div><div class="flower">✿</div><h2 class="serif">Merangkai rasa...</h2><p class="small" style="color:#e8cbd4">Sebentar ya, hadiah istimewamu sedang disiapkan.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 15 TEMPLATES DENGAN TEKS, PERTANYAAN, PIN, DAN ALUR BERBEDA =====
+const templates=[
+{
+  id:'pengakuan',title:'Pengakuan',cat:'Cinta',tags:['PIN + Segel','5 Bisik-bisik','Scan & Bouquet'],emoji:'💌',art:'envelope',flower:'🌹',gift:'💍',
+  mode:'pin_love',hasPin:true,pin:'1234',pinHint:'hayolo, apa yaa kode nyaa',hasPhotos:false,
+  envTitle:'Eh, aku mau ngomong sesuatu',envSub:'Tap seal ini sekali aja. Tenang, ini bukan spam, cuma aku yang lagi berani.',
+  whispers:[
+    'Aku nggak tahu ini kelihatan berani atau nekat, tapi aku mau jujur.',
+    'Setiap kali kita ngobrol, hariku tuh otomatis jadi lebih ringan.',
+    'Awalnya aku kira cuma nyaman biasa... ternyata keterusan.',
+    'Kamu punya cara sederhana yang selalu bikin aku senyum sendiri.',
+    'Jadi, sebelum aku kebanyakan mikir, baca pelan-pelan ya.'
+  ],
+  scrollEyebrow:'dari Aku',scrollTitle:'Oke, ini bagian seriusnya dikit',
+  text:'Aku nggak mau bikin ini kaku kayak pidato. Intinya, aku nyaman banget sama kamu. Cara kamu ketawa, cara kamu balas hal kecil, semuanya bikin aku pengin lebih sering ada di cerita kamu. Kalau kamu juga ngerasa sama, bolehkah kita mulai lebih serius?',
+  to:'Kamu',from:'Seseorang yang menyimpan rasa',
+  missionEyebrow:'mini mission buat Kamu',missionQ:'Mau jadi pacarku?',yesText:'Iya, gas',noText:'Mikir dulu',
+  noLoop:['Yakin nih mau mikir dulu?','Masa iya nggak luluh dikit?','Coba pikirin lagi deh, aku baik kok.','Oke deh, tombolnya aku deketin ke Iya, gas ya!'],
+  scanTitle:'scan dulu biar sah',scanSub:'Jawaban Kamu masuk ruang pemeriksaan. Kalau cahayanya selesai, sertifikatnya langsung keluar.',
+  certEyebrow:'hasil scan: valid',certTitle:'Sertifikat Jadi Kita',
+  certText:'Dengan ini kita resmi boleh saling bikin salting, saling kabarin, dan pelan-pelan punya cerita yang cuma kita yang paham.',
+  bouquetEyebrow:'ROMANTIS',bouquetTitle:'Eternal Love untuk Kamu',
+  bouquetDesc:'Ini bouquet kecil buat ngerayain jawaban yang bikin aku senyum-senyum sendiri.',
+  bouquetNotes:['Red rose · Deep love','Red tulip · Declaration of love',"Baby's breath · Everlasting love"]
+},
+{
+  id:'rahasia',title:'Kunci Momen Rahasia',cat:'Kenangan',tags:['Password 4 digit','Bunga mekar','Kado + Foto'],emoji:'🔐',art:'secret',flower:'🌸',gift:'🎁',
+  mode:'pin_moment',hasPin:true,pin:'2026',pinHint:'hayolo, apa yaa kode nyaa',hasPhotos:true,
+  envTitle:'Ada brankas kecil buat kamu',envSub:'Masukin kodenya dulu, habis itu bunga dan foto-foto kita bakal kebuka.',
+  whispers:[
+    'Nggak semua orang boleh buka kotak kecil ini.',
+    'Cuma kamu yang tahu kenapa kode itu spesial buat kita.',
+    'Di dalamnya ada sedikit cerita dan potongan momen favoritku.',
+    'Siap-siap ya, setelah ini bakal ada kejutan bunga!',
+    'Tarik napas dulu... yuk buka bareng.'
+  ],
+  scrollEyebrow:'brankas terbuka',scrollTitle:'Semua kenangan tersimpan rapi',
+  text:'Terima kasih sudah tetap tinggal dan melewati banyak hari bareng aku. Walaupun nanti waktu berjalan cepat, aku harap semua foto dan tawa kecil di sini selalu bikin kamu ingat kalau kamu sangat berarti.',
+  to:'Pemilik kode rahasia',from:'Yang selalu nyimpan kenangan',
+  missionEyebrow:'siap lihat kado?',missionQ:'Mau buka kado & foto sekarang?',yesText:'Buka sekarang',noText:'Nanti dulu',
+  noLoop:['Yakin mau nanti?','Di dalam ada bunganya lho!','Sayang banget kalau dilewatin.','Ayo pencet Buka sekarang!'],
+  scanTitle:'verifikasi kenangan',scanSub:'Sentuh hati ini biar brankas fotonya terbuka penuh.',
+  certEyebrow:'akses dibuka',certTitle:'Pemilik Kunci Hati',
+  certText:'Resmi punya akses penuh ke semua momen, tawa, dan cerita rahasia yang disimpan di sini.',
+  bouquetEyebrow:'MEKAR UNTUKMU',bouquetTitle:'Taman Kecil Kenangan',
+  bouquetDesc:'Bunga-bunga ini cuma pengantar sebelum kamu buka kotak kado dan lihat semua momen kita.',
+  bouquetNotes:['Peony · Sweet memories','Pink rose · Gratitude','Lavender · Calm & warmth']
+},
+{
+  id:'mawar',title:'Mawar Seribu Kalimat',cat:'Romantis',tags:['Bouquet interaktif','Cinta','Nembak'],emoji:'🌹',art:'rose',flower:'🌹',gift:'🎁',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Setangkai mawar buat kamu',envSub:'Tap segelnya pelan-pelan, ada kalimat yang sudah lama aku simpan.',
+  whispers:[
+    'Kalau rasa sayang itu kelopak, kamarku udah penuh mawar.',
+    'Nggak perlu alasan besar buat bersyukur ketemu kamu.',
+    'Cuma dari sapaan singkatmu aja, suasana hati bisa langsung naik.',
+    'Aku cuma mau kamu tahu: kamu selalu pantas dicintai dengan lembut.',
+    'Ini surat kecilku buat kamu baca hari ini.'
+  ],
+  scrollEyebrow:'dari hati',scrollTitle:'Untuk pemilik senyum favoritku',
+  text:'Kalau setiap rasa sayang bisa berubah menjadi kelopak, mungkin satu taman penuh belum cukup untuk menggambarkan betapa berharganya kamu. Terima kasih sudah hadir dan membuat hal-hal sederhana terasa istimewa.',
+  to:'Pemilik senyum favoritku',from:'Dengan banyak rasa sayang',
+  missionEyebrow:'pertanyaan kecil',missionQ:'Simpan mawar ini ya?',yesText:'Iya, aku simpan',noText:'Mikir dulu',
+  noLoop:['Masa mawar secantik ini ditolak?','Ini gratis kok, cuma minta dijaga.','Pencet iya dong biar makin manis.'],
+  scanTitle:'segel mawar sah',scanSub:'Sentuh buat mengunci mawar ini jadi milikmu.',
+  certEyebrow:'resmi milikmu',certTitle:'Sertifikat Mawar Abadi',
+  certText:'Satu buket mawar digital lengkap dengan semua doa baik dari aku untukmu.',
+  bouquetEyebrow:'ROMANTIS',bouquetTitle:'Crimson Rose untuk Kamu',
+  bouquetDesc:'Ketuk buketnya ya, biar goyang-goyang cantik kayak hatiku pas lihat kamu.',
+  bouquetNotes:['Crimson rose · True love','Dark dahlia · Devotion','Eucalyptus · Protection']
+},
+{
+  id:'pesta',title:'Pesta Kejutan',cat:'Ulang Tahun',tags:['Kado & Foto','Tiup lilin','Ulang tahun'],emoji:'🎂',art:'birthday',flower:'🌼',gift:'🎂',
+  mode:'moment',hasPin:true,pin:'0101',pinHint:'coba masukin tanggal spesialmu',hasPhotos:true,
+  envTitle:'Ssst... ada pesta kecil!',envSub:'Hari ini harimu! Tap segelnya buat mulai kejutan ulang tahun.',
+  whispers:[
+    'Selamat bertambah usia, orang hebat!',
+    'Semoga tahun ini lebih ramah dan penuh tawa ya.',
+    'Jangan lupa makan enak dan istirahat yang cukup.',
+    'Semua impianmu pelan-pelan pasti nemu jalannya.',
+    'Siap buka surat dan kado ulang tahunnya?'
+  ],
+  scrollEyebrow:'happy birthday',scrollTitle:'Doa terbaik di hari spesialmu',
+  text:'Selamat ulang tahun! Hari ini adalah tentang kamu dan semua hal baik yang pantas kamu dapatkan. Semoga langkahmu selalu dipenuhi kebahagiaan, kesehatan, kesempatan baru, dan orang-orang tulus. Have the sweetest birthday!',
+  to:'Yang sedang berulang tahun',from:'Dengan doa terbaik',
+  missionEyebrow:'make a wish',missionQ:'Sudah bikin harapan buat tahun ini?',yesText:'Sudah, amin!',noText:'Belum nih',
+  noLoop:['Ayo merem bentar dan bikin wish.','Jangan buru-buru, harapan baik itu penting!','Kalau sudah, pencet Sudah, amin!'],
+  scanTitle:'tiup & scan harapan',scanSub:'Tap untuk mengaktifkan confetti doa terbaik!',
+  certEyebrow:'special day',certTitle:'Sertifikat Birthday Star',
+  certText:'Resmi dinobatkan sebagai bintang paling bersinar hari ini. Semoga bahagia terus ya!',
+  bouquetEyebrow:'CELEBRATION',bouquetTitle:'Sunshine Bouquet',
+  bouquetDesc:'Bunga cerah biar hari ulang tahunmu makin berwarna.',
+  bouquetNotes:['Sunflower · Happiness','Daisy · New beginnings','Chamomile · Good health']
+},
+{
+  id:'scrapbook',title:'Semua Layar Jadi Kamu',cat:'Kenangan',tags:['Upload foto','Kolase polaroid','Romantis'],emoji:'📸',art:'scrap',flower:'🌷',gift:'📷',
+  mode:'moment',hasPin:false,pin:'',pinHint:'',hasPhotos:true,
+  envTitle:'Isi galeri penuh kamu',envSub:'Tap buat buka album kenangan kecil yang udah aku rangkai.',
+  whispers:[
+    'Kalau dicek galeri HP, isinya kebanyakan hal yang ngingetin sama kamu.',
+    'Momen receh aja jadi kerasa mahal kalau dijalanin bareng.',
+    'Aku simpan beberapa foto di sini biar nggak hilang dimakan waktu.',
+    'Scroll pelan-pelan ya, siapa tahu kamu ikut senyum.',
+    'Yuk buka gulungan albumnya!'
+  ],
+  scrollEyebrow:'album kecil',scrollTitle:'Potongan cerita favoritku',
+  text:'Ada banyak momen yang mungkin terlihat biasa bagi orang lain, tapi selalu punya tempat khusus dalam ingatanku. Percakapan kecil, tawa sederhana, dan waktu yang kita habiskan bersama menjadi potongan cerita yang ingin kusimpan lama.',
+  to:'Teman cerita terbaik',from:'Dari seseorang yang bersyukur',
+  missionEyebrow:'lanjut lihat foto?',missionQ:'Mau buka galeri polaroidnya?',yesText:'Mau banget!',noText:'Nanti deh',
+  noLoop:['Eh masa dilewatin, fotonya lucu-lucu lho!','Cuma butuh 10 detik buat lihat.','Gas pencet Mau banget!'],
+  scanTitle:'cetak polaroid',scanSub:'Tap buat nyetak semua foto kenangan kita.',
+  certEyebrow:'printed',certTitle:'Kartu Kenangan Abadi',
+  certText:'Kumpulan foto ini resmi tersimpan sebagai bagian terbaik dari hari-hari kita.',
+  bouquetEyebrow:'MEMORIES',bouquetTitle:'Tulip Kenangan',
+  bouquetDesc:'Setelah ini kamu langsung lihat kado & polaroid fotonya ya!',
+  bouquetNotes:['Pink tulip · Fondness','Sweet pea · Blissful memories','White lily · Purity']
+},
+{
+  id:'maaf',title:'Maaf yang Tulus',cat:'Permintaan maaf',tags:['Minta maaf','Tombol damai','Tulus'],emoji:'🕊️',art:'apology',flower:'🤍',gift:'💐',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Boleh minta waktumu sebentar?',envSub:'Aku cuma pengin minta maaf dengan baik-baik. Tap segel ini ya.',
+  whispers:[
+    'Aku sadar kemarin sikap atau kataku sempat bikin kamu nggak nyaman.',
+    'Aku nggak mau cari pembelaan atau nyari siapa yang salah.',
+    'Perasaanmu itu valid dan penting buat aku.',
+    'Aku mau belajar lebih peka biar hal yang sama nggak keulang.',
+    'Terima kasih sudah mau baca sampai sini.'
+  ],
+  scrollEyebrow:'dengan tulus',scrollTitle:'Maafkan aku ya',
+  text:'Aku sadar ada kata dan sikapku yang mungkin membuatmu kecewa. Aku tidak ingin mencari alasan, aku hanya ingin meminta maaf dengan sungguh-sungguh. Aku akan berusaha belajar dari semuanya dan menjadi lebih baik.',
+  to:'Seseorang yang ingin kujaga',from:'Dengan tulus meminta maaf',
+  missionEyebrow:'pertanyaan terakhir',missionQ:'Boleh kita baikan?',yesText:'Iya, aku maafin',noText:'Masih kesel',
+  noLoop:['Wajar kalau masih kesel, aku salah kok.','Aku janji bakal perbaiki sikapku.','Kalau sudah agak reda, boleh pencet Iya ya?'],
+  scanTitle:'segel damai',scanSub:'Tap buat bikin perjanjian damai kita resmi.',
+  certEyebrow:'resmi damai',certTitle:'Sertifikat Damai Kembali',
+  certText:'Terima kasih sudah memberi kesempatan kedua. Aku akan menjaganya baik-baik.',
+  bouquetEyebrow:'PEACE OFFERING',bouquetTitle:'White Bouquet untuk Kamu',
+  bouquetDesc:'Tanda maaf dan terima kasih karena kamu masih mau bertahan.',
+  bouquetNotes:['White rose · Sincerity','Lily · Peace','Baby’s breath · Fresh start']
+},
+{
+  id:'sahabat',title:'Untuk Sahabatku',cat:'Persahabatan',tags:['Bestie','Foto bareng','Terima kasih'],emoji:'🧸',art:'friend',flower:'🌻',gift:'🧸',
+  mode:'moment',hasPin:false,pin:'',pinHint:'',hasPhotos:true,
+  envTitle:'Hei, bestie kesayangan!',envSub:'Tap segelnya, ada surat receh tapi tulus buat kamu.',
+  whispers:[
+    'Nggak nyangka kita udah ngelewatin banyak drama dan tawa bareng.',
+    'Makasih ya udah selalu dengerin curhatku yang kadang muter-muter.',
+    'Kamu tuh paket lengkap: teman gibah, teman makan, teman semangat.',
+    'Jangan lupa kalau kamu hebat banget sampai titik ini.',
+    'Yuk buka suratnya!'
+  ],
+  scrollEyebrow:'bestie alert',scrollTitle:'Terima kasih udah ada',
+  text:'Terima kasih sudah menjadi tempat berbagi cerita, tertawa untuk hal-hal receh, dan saling menguatkan saat hari terasa berat. Persahabatan seperti ini adalah hadiah yang tidak bisa dibungkus pita.',
+  to:'Sahabat terbaikku',from:'Partner cerita selamanya',
+  missionEyebrow:'janji bestie',missionQ:'Tetap jadi partner cerita sampai tua?',yesText:'Iya, wajib!',noText:'Lupa dulu',
+  noLoop:['Enak aja lupa, udah terlanjur jadi bestie!','Nggak bisa resign dari pertemanan ini.','Pencet Iya, wajib! sekarang!'],
+  scanTitle:'scan bestie valid',scanSub:'Cek tingkat kecocokan persahabatan kita.',
+  certEyebrow:'100% cocok',certTitle:'Sertifikat Bestie Sejati',
+  certText:'Sahabat terbaik yang nggak tergantikan. Mari bikin lebih banyak cerita seru!',
+  bouquetEyebrow:'FRIENDSHIP',bouquetTitle:'Yellow Sunflower Bouquet',
+  bouquetDesc:'Cerahkan harimu kayak kamu selalu mencerahkan hariku.',
+  bouquetNotes:['Sunflower · Loyalty','Yellow tulip · Cheerful thoughts','Mimosa · True friendship']
+},
+{
+  id:'keluarga',title:'Untuk Keluarga',cat:'Keluarga',tags:['Rumah','Terima kasih','Foto'],emoji:'🏡',art:'family',flower:'🌺',gift:'🎀',
+  mode:'moment',hasPin:false,pin:'',pinHint:'',hasPhotos:true,
+  envTitle:'Untuk rumah terbaikku',envSub:'Tap segelnya untuk membaca pesan terima kasih dari hati.',
+  whispers:[
+    'Kadang aku jarang bilang langsung, jadi aku tulis di sini.',
+    'Terima kasih untuk semua doa yang nggak pernah putus.',
+    'Terima kasih selalu menerima aku apa adanya.',
+    'Semoga kalian selalu sehat dan bahagia setiap hari.',
+    'Ini surat kecil dariku untuk keluarga tercinta.'
+  ],
+  scrollEyebrow:'dengan sayang',scrollTitle:'Rumah tempat aku selalu pulang',
+  text:'Terima kasih untuk kasih sayang, doa, kesabaran, dan semua hal kecil yang sering tidak sempat kuucapkan. Rumah bukan hanya tempat untuk pulang, tetapi juga tempat di mana aku selalu diterima.',
+  to:'Keluargaku tersayang',from:'Dengan cinta yang besar',
+  missionEyebrow:'peluk jauh',missionQ:'Terima kasih sudah jadi rumah ya?',yesText:'Iya, sayang',noText:'Baca lagi',
+  noLoop:['Nggak ada alasan, tetap terima kasih!'],
+  scanTitle:'segel kasih sayang',scanSub:'Sentuh untuk membuka buket dan foto keluarga.',
+  certEyebrow:'selamanya',certTitle:'Rumah Paling Hangat',
+  certText:'Semoga kebersamaan dan kesehatan selalu menyertai keluarga kita.',
+  bouquetEyebrow:'HOME',bouquetTitle:'Warm Harmony Bouquet',
+  bouquetDesc:'Bunga hangat untuk orang-orang yang paling berarti.',
+  bouquetNotes:['Carnation · Family love','Chrysanthemum · Longevity','Rose · Gratitude']
+},
+{
+  id:'semangat',title:'Kamu Pasti Bisa',cat:'Motivasi',tags:['Semangat','Support','Kamu hebat'],emoji:'✨',art:'motivation',flower:'🌻',gift:'⭐',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Kalau hari ini agak berat...',envSub:'Tap segelnya ya, ada pengingat kecil buat kamu.',
+  whispers:[
+    'Berhenti sebentar, tarik napas panjang.',
+    'Kamu sudah bertahan sejauh ini, dan itu keren banget.',
+    'Nggak apa-apa kalau langkahmu hari ini terasa pelan.',
+    'Kamu nggak harus sempurna untuk layak diapresiasi.',
+    'Baca pesan kecil ini sampai selesai ya.'
+  ],
+  scrollEyebrow:'pengingat kecil',scrollTitle:'Untuk pejuang hebat',
+  text:'Kalau hari ini terasa berat, ingatlah bahwa kamu sudah melewati banyak hal sampai sejauh ini. Tidak apa-apa berjalan pelan, tidak apa-apa beristirahat. Aku percaya kamu bisa melewati satu langkah lagi.',
+  to:'Pejuang hebat',from:'Seseorang yang percaya padamu',
+  missionEyebrow:'cek energi',missionQ:'Siap lanjut pelan-pelan besok?',yesText:'Siap, aku bisa!',noText:'Capek dulu',
+  noLoop:['Istirahat dulu ya, habis itu lanjut pelan-pelan.','Kamu nggak sendirian kok.'],
+  scanTitle:'charge semangat',scanSub:'Tap buat isi ulang baterai semangatmu!',
+  certEyebrow:'energi penuh',certTitle:'Pejuang Hebat Hari Ini',
+  certText:'Resmi diberi izin istirahat secukupnya dan bangkit lebih kuat.',
+  bouquetEyebrow:'ENCOURAGEMENT',bouquetTitle:'Bright Day Bouquet',
+  bouquetDesc:'Semoga besok lebih ringan dari hari ini.',
+  bouquetNotes:['Sunflower · Hope','Aster · Patience','Marigold · Resilience']
+},
+{
+  id:'perpisahan',title:'Sampai Jumpa Lagi',cat:'Perpisahan',tags:['Kenangan','Doa','Foto'],emoji:'🌙',art:'goodbye',flower:'💐',gift:'🪽',
+  mode:'moment',hasPin:false,pin:'',pinHint:'',hasPhotos:true,
+  envTitle:'Bukan selamat tinggal selamanya',envSub:'Tap segelnya, ada kenangan baik yang ingin aku simpan.',
+  whispers:[
+    'Waktu berjalan cepat banget ya.',
+    'Rasanya baru kemarin kita mulai cerita bareng.',
+    'Terima kasih untuk semua pelajaran dan tawa yang pernah ada.',
+    'Semoga di tempat barumu nanti, selalu banyak hal baik.',
+    'Sampai jumpa di cerita berikutnya.'
+  ],
+  scrollEyebrow:'jejak waktu',scrollTitle:'Terima kasih untuk segalanya',
+  text:'Mungkin setelah ini jalan kita tidak selalu beriringan, tetapi semua kenangan baik akan tetap kusimpan. Semoga ke mana pun langkahmu pergi, selalu ada hal baik yang menunggumu.',
+  to:'Seseorang yang pernah dekat',from:'Dengan kenangan yang hangat',
+  missionEyebrow:'terakhir',missionQ:'Simpan kenangan baiknya ya?',yesText:'Iya, disimpan',noText:'Sedih dikit',
+  noLoop:['Nggak apa-apa sedih sebentar, kenangannya indah kok.'],
+  scanTitle:'simpan kenangan',scanSub:'Tap untuk membuka kenangan dan foto terakhir.',
+  certEyebrow:'tersimpan',certTitle:'Bab Indah yang Dikenang',
+  certText:'Semua tawa dan cerita di bab ini akan selalu jadi kenangan hangat.',
+  bouquetEyebrow:'FAREWELL',bouquetTitle:'Soft Dusk Bouquet',
+  bouquetDesc:'Doa baik untuk langkah barumu.',
+  bouquetNotes:['Forget-me-not · Remember me','Lavender · Wishing peace','Hydrangea · Gratitude']
+},
+{
+  id:'anniv',title:'Happy Anniversary',cat:'Romantis',tags:['PIN tanggal','Foto + Kado','Cinta'],emoji:'💞',art:'anniv',flower:'🌹',gift:'💍',
+  mode:'pin_moment',hasPin:true,pin:'1402',pinHint:'hayolo, tanggal jadiannya apa yaa',hasPhotos:true,
+  envTitle:'Selamat hari kita!',envSub:'Tap segelnya, ada rangkuman perjalanan kita sejauh ini.',
+  whispers:[
+    'Nggak kerasa kita udah sampai di titik ini.',
+    'Terima kasih masih memilih aku setiap harinya.',
+    'Suka duka kita udah jadi bagian paling berharga.',
+    'Semoga tahun depan masih sama-sama ketawa kayak gini.',
+    'Yuk buka surat anniversary-nya!'
+  ],
+  scrollEyebrow:'happy anniversary',scrollTitle:'Terima kasih sudah bertahan',
+  text:'Selamat merayakan hari kita! Terima kasih sudah sabar, pengertian, dan selalu jadi rumah yang nyaman. Semoga cinta kita terus tumbuh dengan hangat dan penuh kejutan indah.',
+  to:'Pasangan terbaikku',from:'Yang selalu mencintaimu',
+  missionEyebrow:'lanjut terus?',missionQ:'Gas lanjut sampai anniversary berikutnya?',yesText:'Iya, gas terus!',noText:'Mikir dulu',
+  noLoop:['Nggak ada mikir-mikir, kontrak masih panjang!','Ayo pencet Iya, gas terus!'],
+  scanTitle:'perpanjang kontrak cinta',scanSub:'Tap untuk mengesahkan anniversary kita.',
+  certEyebrow:'perpanjangan sah',certTitle:'Sertifikat Anniversary',
+  certText:'Resmi diperpanjang tanpa batas waktu dengan bonus peluk dan perhatian ekstra.',
+  bouquetEyebrow:'ANNIVERSARY',bouquetTitle:'Eternal Devotion Bouquet',
+  bouquetDesc:'Bunga spesial + kado foto momen kita.',
+  bouquetNotes:['Red rose · Forever','White orchid · Elegance','Baby’s breath · Endless']
+},
+{
+  id:'kangen',title:'Lagi Kangen Berat',cat:'Cinta',tags:['Manis','Scan rindu','Bouquet'],emoji:'☁️',art:'miss',flower:'🌸',gift:'🧸',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Boleh jujur? Aku kangen.',envSub:'Tap segelnya kalau kamu juga lagi kangen dikit.',
+  whispers:[
+    'Hari ini rasanya agak sepi tanpa kabar darimu.',
+    'Baru sadar sesering itu aku kepikiran kamu.',
+    'Nanti kalau udah luang, kabarin ya.',
+    'Denger suaramu atau baca chatmu aja udah cukup banget.',
+    'Ini surat kangen singkat dariku.'
+  ],
+  scrollEyebrow:'note rindu',scrollTitle:'Cuma mau bilang kangen',
+  text:'Jarak atau sibuk memang kadang bikin kita nggak bisa ketemu tiap hari. Tapi tenang aja, namamu selalu aman di daftar orang yang paling pengin aku temui.',
+  to:'Yang lagi jauh',from:'Yang lagi kangen',
+  missionEyebrow:'cek balik',missionQ:'Kamu kangen aku nggak?',yesText:'Iya, kangen!',noText:'Enggak tuh',
+  noLoop:['Bohong nih, masa nggak kangen dikit?','Coba jujur sekali aja...'],
+  scanTitle:'radar rindu',scanSub:'Tap buat ngirim sinyal kangen balik!',
+  certEyebrow:'sinyal diterima',certTitle:'Sertifikat Rindu Terbalas',
+  certText:'Wajib ketemu atau telponan pas keduanya udah luang ya!',
+  bouquetEyebrow:'MISS YOU',bouquetTitle:'Sweet Cloud Bouquet',
+  bouquetDesc:'Peluk hangat dari jauh dalam bentuk buket bunga.',
+  bouquetNotes:['Pink peony · Longing','Camellia · Adoration','Cotton · Warm hug']
+},
+{
+  id:'wisuda',title:'Selamat Kelulusan',cat:'Motivasi',tags:['Wisuda','Foto','Apresiasi'],emoji:'🎓',art:'grad',flower:'🌻',gift:'🎁',
+  mode:'moment',hasPin:false,pin:'',pinHint:'',hasPhotos:true,
+  envTitle:'Finally! Kamu lulus!',envSub:'Tap segelnya buat merayakan kerja kerasmu selama ini.',
+  whispers:[
+    'Lihat deh, semua begadang dan capekmu akhirnya terbayar!',
+    'Kamu layak banget bangga sama diri sendiri hari ini.',
+    'Terima kasih nggak nyerah pas lagi susah-susahnya.',
+    'Babak baru sudah menunggu, dan kamu pasti siap.',
+    'Yuk buka surat ucapan selamatnya!'
+  ],
+  scrollEyebrow:'congratulations',scrollTitle:'Bangga banget sama kamu',
+  text:'Selamat atas kelulusannya! Perjalananmu nggak mudah, tapi kamu berhasil melewatinya dengan keren. Semoga ilmu dan pengalamanmu membawa berkah ke langkah selanjutnya.',
+  to:'Wisudawan hebat',from:'Yang bangga padamu',
+  missionEyebrow:'selebrasi',missionQ:'Siap melangkah ke babak baru?',yesText:'Siap banget!',noText:'Deg-degan',
+  noLoop:['Wajar deg-degan, tapi kamu pasti bisa!'],
+  scanTitle:'cap kelulusan',scanSub:'Tap buat dapat sertifikat apresiasi & kado foto.',
+  certEyebrow:'resmi lulus',certTitle:'Apresiasi Kerja Keras',
+  certText:'Atas dedikasi, kesabaran, dan semangat luar biasa hingga garis finis.',
+  bouquetEyebrow:'PROUD OF YOU',bouquetTitle:'Victory Sunflower Bouquet',
+  bouquetDesc:'Bunga meriah buat merayakan pencapaian besarmu.',
+  bouquetNotes:['Sunflower · Pride','Gold rose · Achievement','Eucalyptus · Growth']
+},
+{
+  id:'makasih',title:'Terima Kasih Banyak',cat:'Persahabatan',tags:['Apresiasi','Hangat','Bouquet'],emoji:'🙏',art:'thanks',flower:'🌷',gift:'🎀',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Ada ucapan kecil buat kamu',envSub:'Tap segelnya ya, biar aku bisa bilang terima kasih dengan proper.',
+  whispers:[
+    'Mungkin menurutmu apa yang kamu lakuin itu hal kecil.',
+    'Tapi buat aku, itu berarti banget.',
+    'Dunia jadi lebih nyaman karena ada orang baik kayak kamu.',
+    'Semoga kebaikanmu dibalas berlipat ganda.',
+    'Baca surat terima kasih ini ya.'
+  ],
+  scrollEyebrow:'apresiasi',scrollTitle:'Terima kasih sudah baik',
+  text:'Terima kasih untuk bantuan, waktu, dan energi positif yang sudah kamu bagikan. Aku sangat menghargainya dan bersyukur bisa mengenalmu.',
+  to:'Orang baik',from:'Yang sangat berterima kasih',
+  missionEyebrow:'satu hal',missionQ:'Jangan lupa bahagia hari ini ya?',yesText:'Siap, makasih!',noText:'Nanti deh',
+  noLoop:['Nggak boleh nanti-nanti, harus hari ini!'],
+  scanTitle:'cap terima kasih',scanSub:'Tap untuk menerima buket apresiasi.',
+  certEyebrow:'apresiasi',certTitle:'Sertifikat Orang Baik',
+  certText:'Terima kasih sudah bikin hari orang lain jadi lebih mudah dan hangat.',
+  bouquetEyebrow:'GRATITUDE',bouquetTitle:'Warm Tulip Bouquet',
+  bouquetDesc:'Hadiah kecil penuh rasa terima kasih.',
+  bouquetNotes:['Peach tulip · Gratitude','Pink rose · Appreciation','Daisy · Kindness']
+},
+{
+  id:'harapan',title:'Wish Jar & Harapan',cat:'Motivasi',tags:['Doa','Tahun baru','Semangat'],emoji:'⭐',art:'wish',flower:'🌼',gift:'✨',
+  mode:'love',hasPin:false,pin:'',pinHint:'',hasPhotos:false,
+  envTitle:'Buka botol harapan ini',envSub:'Tap segelnya buat membaca doa-doa baik buat masa depanmu.',
+  whispers:[
+    'Setiap hari baru selalu bawa kesempatan baru.',
+    'Apa pun yang belum tercapai kemarin, mungkin lagi disiapin buat besok.',
+    'Tetap jadi versi terbaik dari dirimu ya.',
+    'Hal-hal baik sedang dalam perjalanan menuju kamu.',
+    'Yuk buka surat harapannya!'
+  ],
+  scrollEyebrow:'wish jar',scrollTitle:'Semoga semesta berpihak padamu',
+  text:'Semoga kesehatan, ketenangan hati, rezeki yang lancar, dan orang-orang tulus selalu menemani perjalananmu. Apa pun impianmu, semoga satu per satu segera menjadi nyata.',
+  to:'Untuk masa depanmu',from:'Dengan penuh doa baik',
+  missionEyebrow:'amin bersama',missionQ:'Siap menyambut hal-hal baik?',yesText:'Aamiin, siap!',noText:'Ragu dikit',
+  noLoop:['Percaya aja dulu, kamu pantas bahagia kok.'],
+  scanTitle:'kunci harapan',scanSub:'Tap untuk mengaktifkan semua doa baik!',
+  certEyebrow:'terkunci',certTitle:'Botol Harapan Baik',
+  certText:'Semua doa baik telah dikirimkan untuk menemani langkahmu.',
+  bouquetEyebrow:'HOPE',bouquetTitle:'Starlight Bouquet',
+  bouquetDesc:'Simbol harapan baru yang terang.',
+  bouquetNotes:['White jasmine · Grace','Yellow daisy · Joy','Starflower · Dreams']
+}
+];
+
+const categories=['Semua','Cinta','Romantis','Ulang Tahun','Kenangan','Permintaan maaf','Persahabatan','Keluarga','Motivasi','Perpisahan'];
+let activeCat='Semua',selected=null,step=0,modalTemplate=null,currentId=null;
+let draft={
+  to:'',from:'',title:'',text:'',flower:'🌷',gift:'🎁',slug:'',
+  pin:'1234',pinHint:'hayolo, apa yaa kode nyaa',hasPin:false,
+  envTitle:'',envSub:'',whispers:['','','','',''],
+  scrollEyebrow:'dari Aku',scrollTitle:'',
+  missionEyebrow:'',missionQ:'',yesText:'Iya, gas',noText:'Mikir dulu',
+  certTitle:'',certText:'',bouquetTitle:'',bouquetDesc:'',
+  photos:[]
+};
+
+function go(page){
+  const target=document.getElementById('page-'+page);
+  if(!target)return;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  target.classList.add('show');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  const nav=document.getElementById('nav-'+page); if(nav)nav.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='templates')renderTemplates();
+  if(page==='history')renderHistory();
+}
+function loadingThen(fn){let l=document.getElementById('loading');l.classList.add('show');setTimeout(()=>{l.classList.remove('show');fn()},700)}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2400)}
+
+function renderTemplates(){
+  let f=document.getElementById('filters');
+  f.innerHTML=categories.map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="activeCat='${c}';renderTemplates()">${c}</button>`).join('');
+  let q=(document.getElementById('search')?.value||'').toLowerCase();
+  let list=templates.filter(t=>(activeCat==='Semua'||t.cat===activeCat||t.tags.includes(activeCat))&&(`${t.title} ${t.cat} ${t.tags.join(' ')}`).toLowerCase().includes(q));
+  document.getElementById('templateGrid').innerHTML=list.length?list.map(t=>`
+    <article class="template-card">
+      <div class="art ${t.art}"><span class="emoji">${t.emoji}</span></div>
+      <div class="card-body">
+        <h3>${t.title}</h3>
+        <div class="tags">
+          <span class="tag">✦ ${t.cat}</span>
+          ${t.hasPin?'<span class="tag">🔐 PIN</span>':''}
+          ${t.hasPhotos?'<span class="tag">📸 Foto</span>':''}
+          ${t.tags.slice(0,1).map(x=>`<span class="tag">${x}</span>`).join('')}
+        </div>
+        <div class="card-actions">
+          <button class="outline" onclick="showExample('${t.id}')">Lihat contoh</button>
+          <button class="dark-btn" onclick="chooseTemplate('${t.id}')">Pilih ini</button>
+        </div>
+      </div>
+    </article>`).join(''):'<div class="empty" style="grid-column:1/-1">Template tidak ditemukan. Coba kata kunci lain ya. ♡</div>';
+}
+
+function showExample(id){
+  modalTemplate=templates.find(t=>t.id===id);
+  document.getElementById('modalTitle').textContent=modalTemplate.title;
+  document.getElementById('modalContent').textContent=modalTemplate.text;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function selectFromModal(){if(modalTemplate)chooseTemplate(modalTemplate.id);closeModal()}
+function previewInteractiveFromModal(){if(modalTemplate){closeModal();launchExperience(modalTemplate)}}
+
+function chooseTemplate(id){
+  selected=templates.find(t=>t.id===id);
+  draft={
+    to:selected.to,from:selected.from,title:selected.title,text:selected.text,
+    flower:selected.flower,gift:selected.gift,slug:'',
+    pin:selected.pin||'1234',pinHint:selected.pinHint||'hayolo, apa yaa kode nyaa',hasPin:!!selected.hasPin,
+    envTitle:selected.envTitle,envSub:selected.envSub,
+    whispers:[...selected.whispers],
+    scrollEyebrow:selected.scrollEyebrow,scrollTitle:selected.scrollTitle,
+    missionEyebrow:selected.missionEyebrow,missionQ:selected.missionQ,
+    yesText:selected.yesText,noText:selected.noText,
+    certTitle:selected.certTitle,certText:selected.certText,
+    bouquetTitle:selected.bouquetTitle,bouquetDesc:selected.bouquetDesc,
+    photos:[]
+  };
+  step=0;
+  loadingThen(()=>{go('editor');renderEditor()});
+}
+
+const stepNames=['Pesan & nama','5 Bisik-bisik','Bunga, Kado & PIN','Foto Momen','Periksa & Terbit'];
+function renderEditor(){
+  document.getElementById('editorCrumb').textContent=selected.title.toUpperCase();
+  document.getElementById('steps').innerHTML=stepNames.map((s,i)=>`<span class="step ${i===step?'active':''}" onclick="step=${i};renderEditor()">${i+1}. ${s}</span>`).join('');
+  let p=document.getElementById('editorPanel');
+  if(step===0){
+    p.innerHTML=`<h3>✍️ Kata-kata dari hatimu</h3>
+    <div class="field"><label>Judul pembuka (amplop)</label><input value="${esc(draft.envTitle)}" oninput="draft.envTitle=this.value"></div>
+    <div class="field"><label>Subjudul amplop</label><input value="${esc(draft.envSub)}" oninput="draft.envSub=this.value"></div>
+    <div class="field"><label>Nama penerima</label><input value="${esc(draft.to)}" oninput="draft.to=this.value;updatePreview()"></div>
+    <div class="field"><label>Judul gulungan surat</label><input value="${esc(draft.scrollTitle)}" oninput="draft.scrollTitle=this.value;draft.title=this.value;updatePreview()"></div>
+    <div class="field"><label>Isi surat (setelah gulungan dibuka)</label><textarea oninput="draft.text=this.value;updatePreview()">${esc(draft.text)}</textarea></div>
+    <div class="field"><label>Nama pengirim</label><input value="${esc(draft.from)}" oninput="draft.from=this.value;updatePreview()"></div>`;
+  } else if(step===1){
+    p.innerHTML=`<h3>💌 Edit 5 Slide Bisik-bisik & Pertanyaan</h3>
+    <p class="muted small">Semua teks yang muncul sebelum gulungan surat terbuka bisa di-edit di sini.</p>
+    ${draft.whispers.map((w,i)=>`<div class="field"><label>Bisik-bisik ${i+1}/5</label><input value="${esc(w)}" oninput="draft.whispers[${i}]=this.value"></div>`).join('')}
+    <div class="field"><label>Pertanyaan Mini Mission</label><input value="${esc(draft.missionQ)}" oninput="draft.missionQ=this.value"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Tombol Iya</label><input value="${esc(draft.yesText)}" oninput="draft.yesText=this.value"></div>
+      <div class="field"><label>Tombol Mikir</label><input value="${esc(draft.noText)}" oninput="draft.noText=this.value"></div>
+    </div>
+    <div class="field"><label>Judul Sertifikat</label><input value="${esc(draft.certTitle)}" oninput="draft.certTitle=this.value"></div>
+    <div class="field"><label>Isi Sertifikat</label><textarea style="min-height:65px" oninput="draft.certText=this.value">${esc(draft.certText)}</textarea></div>`;
+  } else if(step===2){
+    p.innerHTML=`<h3>🔐 Kunci PIN, Bunga & Kado</h3>
+    <div class="field">
+      <label><input type="checkbox" style="width:auto;margin-right:8px" ${draft.hasPin?'checked':''} onchange="draft.hasPin=this.checked;renderEditor()"> Aktifkan Password PIN (4 angka)</label>
+    </div>
+    ${draft.hasPin?`
+      <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-bottom:16px">
+        <div class="field"><label>PIN (4 angka)</label><input maxlength="4" value="${esc(draft.pin)}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4);draft.pin=this.value"></div>
+        <div class="field"><label>Teks petunjuk</label><input value="${esc(draft.pinHint)}" oninput="draft.pinHint=this.value"></div>
+      </div>
+    `:''}
+    <label style="font-size:13px;font-weight:700;display:block;margin:10px 0 8px">🌷 Pilih bunga</label>
+    <div class="choice-grid">${['🌹','🌷','🌻','🌼','🌺','💐','🤍','🌸','🪻'].map(x=>choice(x,draft.flower,'flower')).join('')}</div>
+    <label style="font-size:13px;font-weight:700;display:block;margin:16px 0 8px">🎁 Pilih kado</label>
+    <div class="choice-grid">${['🎁','💝','💍','🧸','🎂','📦','🎀','📸','⭐'].map(x=>choice(x,draft.gift,'gift')).join('')}</div>`;
+  } else if(step===3){
+    p.innerHTML=`<h3>📸 Foto Momen (Polaroid)</h3>
+    <p class="muted small">Tambahkan hingga 6 foto yang bakal muncul setelah bunga mekar & kado dibuka. Bisa upload dari galeri HP/laptop.</p>
+    <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(this)">
+    <button class="dark-btn" style="width:100%;margin-bottom:12px" onclick="document.getElementById('photoFileInput').click()">＋ Tambah foto dari galeri</button>
+    <div class="photo-upload-list">
+      ${draft.photos.map((src,i)=>`<div class="photo-slot"><img src="${src}"><button class="rm" onclick="removePhoto(${i})">×</button></div>`).join('')}
+      ${draft.photos.length<6?`<div class="photo-slot" onclick="document.getElementById('photoFileInput').click()"><span style="font-size:26px;color:#b89ca2">＋</span></div>`:''}
+    </div>
+    <p class="note" style="margin-top:12px">Jika tidak upload foto, halaman momen tetap tampil cantik dengan ilustrasi polaroid bawaan.</p>`;
+  } else {
+    p.innerHTML=`<h3>💌 Suratmu hampir siap</h3><p class="muted">Periksa detail sebelum menerbitkan, atau coba animasinya dulu.</p>
+    <div class="field"><label>Nama penerima</label><input value="${esc(draft.to)}" oninput="draft.to=this.value;updatePreview()"></div>
+    <div class="field"><label>Nama link / request (opsional)</label><input value="${esc(draft.slug)}" oninput="draft.slug=slugify(this.value)" placeholder="contoh: untuk-kamu"></div>
+    <button class="outline" style="width:100%;margin-bottom:12px" onclick="launchExperience(buildDraftPreviewItem())">✨ Test jalankan semua animasi</button>
+    <p class="note">Setelah diterbitkan, surat akan masuk ke menu Riwayat dan tersimpan di browser ini.</p>`;
+  }
+  document.getElementById('prevStep').style.visibility=step===0?'hidden':'visible';
+  document.getElementById('nextStep').textContent=step===4?'Terbitkan ✦':'Selanjutnya →';
+  updatePreview();
+}
+
+function handlePhotoUpload(input){
+  const files=[...input.files].slice(0,6-draft.photos.length);
+  files.forEach(file=>{
+    const r=new FileReader();
+    r.onload=e=>{draft.photos.push(e.target.result);renderEditor()};
+    r.readAsDataURL(file);
+  });
+  input.value='';
+}
+function removePhoto(i){draft.photos.splice(i,1);renderEditor()}
+
+function choice(x,val,type){return `<button class="choice ${x===val?'selected':''}" onclick="draft.${type}='${x}';renderEditor()"><span>${x}</span>${x===val?'Dipilih':'Pilih'}</button>`}
+function updatePreview(){
+  document.getElementById('previewFlower').textContent=draft.flower;
+  document.getElementById('previewTitle').textContent=draft.scrollTitle||draft.title||'Surat untukmu';
+  document.getElementById('previewText').textContent=draft.text;
+  document.getElementById('previewName').textContent=(draft.to?'Untuk '+draft.to+' • ':'')+(draft.from||'Dengan sepenuh hati');
+}
+function changeStep(d){
+  if(d===1&&step===0&&!draft.text.trim()){toast('Isi suratnya dulu ya ♡');return}
+  if(step===4&&d===1){publish();return}
+  step=Math.max(0,Math.min(4,step+d));renderEditor();
+}
+function buildDraftPreviewItem(){
+  return {...selected,...draft,template:selected.id};
+}
+function publish(){
+  let id='gs-'+Date.now().toString(36);
+  let slug=slugify(draft.slug||draft.to||draft.title)||id;
+  let item={...selected,...draft,id,slug,template:selected.id,created:new Date().toISOString(),published:true};
+  let arr=getHistory();arr.unshift(item);
+  try{localStorage.setItem('giftsurat_history',JSON.stringify(arr))}catch(e){toast('Ukuran foto terlalu besar untuk disimpan di browser, coba kurangi jumlah foto.')}
+  currentId=id;
+  loadingThen(()=>{go('publish');showPublished(item)});
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem('giftsurat_history')||'[]')}catch(e){return[]}}
+function renderHistory(){
+  let arr=getHistory(),el=document.getElementById('historyGrid');
+  if(!arr.length){el.innerHTML='<div class="empty" style="grid-column:1/-1"><div style="font-size:45px">💌</div><h3 class="serif">Belum ada surat di sini</h3><p>Surat yang kamu buat dan terbitkan akan muncul di sini.</p><button class="primary" onclick="go(\'templates\')">Buat surat pertama</button></div>';return}
+  el.innerHTML=arr.map(x=>`<article class="history-card"><div class="mini">${(templates.find(t=>t.id===x.template)||{}).emoji||'💌'} ${x.flower||''}</div><h3>${esc(x.title)}</h3><div class="muted small">Untuk ${esc(x.to)} · ${new Date(x.created).toLocaleDateString('id-ID')}</div><div class="tags" style="margin-top:10px"><span class="tag">Terbit</span>${x.hasPin?'<span class="tag">🔐 PIN</span>':''}<span class="tag">/${esc(x.slug)}</span></div><div class="history-actions"><button onclick="showPublishedFromHistory('${x.id}')">Link & QR</button><button onclick="previewSaved('${x.id}')">Buka animasi</button></div></article>`).join('');
+}
+function showPublishedFromHistory(id){let x=getHistory().find(a=>a.id===id);if(!x)return;currentId=id;loadingThen(()=>{go('publish');showPublished(x)})}
+function showPublished(x){document.getElementById('slugInput').value=x.slug;document.getElementById('publishedLink').textContent=makeUrl(x.slug);makeQR(makeUrl(x.slug))}
+function slugify(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,45)}
+function makeUrl(slug){return location.protocol==='file:'?'https://domain-kamu.com/'+slug:location.origin+'/'+slug}
+function updateSlug(){let x=getHistory().find(a=>a.id===currentId);if(!x)return;let s=slugify(document.getElementById('slugInput').value)||x.id;let arr=getHistory();let ix=arr.findIndex(a=>a.id===currentId);arr[ix].slug=s;localStorage.setItem('giftsurat_history',JSON.stringify(arr));document.getElementById('publishedLink').textContent=makeUrl(s);makeQR(makeUrl(s))}
+function makeQR(url){let q=document.getElementById('qrcode');q.innerHTML='';if(window.QRCode)new QRCode(q,{text:url,width:180,height:180,colorDark:'#351521',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});else q.textContent='QR library perlu internet'}
+function copyLink(){let s=document.getElementById('publishedLink').textContent;navigator.clipboard?.writeText(s).then(()=>toast('Link disalin!')).catch(()=>toast(s))}
+function downloadQR(){let c=document.querySelector('#qrcode canvas');if(!c){toast('QR belum tersedia');return}let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='GiftSurat-QR.png';a.click()}
+function openPublished(){let x=getHistory().find(a=>a.id===currentId);if(x)launchExperience(x)}
+function previewSaved(id){let x=getHistory().find(a=>a.id===id);if(x)launchExperience(x)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openHow(){document.getElementById('modalTitle').textContent='Cara kerja GiftSurat';document.getElementById('modalContent').textContent='1. Pilih salah satu dari 15 template interaktif.\n2. Edit judul, 5 slide bisik-bisik, isi gulungan surat, & sertifikat.\n3. Aktifkan Password PIN (opsional) dan upload foto momen.\n4. Klik "Coba animasi sekarang" atau Terbitkan untuk mendapatkan link & QR.';document.getElementById('modal').classList.add('show')}
+
+// ===== FULL INTERACTIVE EXPERIENCE ENGINE =====
+let expItem=null,expSeq=[],expIdx=0,whisperIdx=0,pinBuf='',noCount=0;
+
+function launchExperience(item){
+  expItem=item;
+  expSeq=[];
+  if(item.hasPin)expSeq.push('pin');
+  expSeq.push('envelope','whisper','scroll_closed','scroll_open','mission','scan','cert','bouquet');
+  if(item.hasPhotos||(item.photos&&item.photos.length)){expSeq.push('gift','moments')}
+  expIdx=0;whisperIdx=0;pinBuf='';noCount=0;
+  document.getElementById('expOverlay').classList.add('show');
+  renderExpStage();
+}
+function closeExperience(){document.getElementById('expOverlay').classList.remove('show')}
+function nextExp(){
+  if(expIdx<expSeq.length-1){expIdx++;renderExpStage()}
+  else{closeExperience()}
+}
+
+function renderExpStage(){
+  const stageName=expSeq[expIdx];
+  document.getElementById('expStepBadge').textContent=`${expIdx+1} / ${expSeq.length}`;
+  const el=document.getElementById('expStage');
+  const t=expItem;
+
+  if(stageName==='pin'){
+    el.innerHTML=`
+      <div class="pin-card">
+        <div class="pin-lock-icon">🔒</div>
+        <h3 class="pin-title">${esc(t.pinHint||'hayolo, apa yaa kode nyaa')}</h3>
+        <div class="pin-dots" id="pinDots">
+          ${[0,1,2,3].map(i=>`<span class="pin-dot ${i<pinBuf.length?'filled':''}"></span>`).join('')}
+        </div>
+        <div class="pin-pad">
+          ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pressPin('${n}')">${n}</button>`).join('')}
+          <button class="pin-key empty-k"></button>
+          <button class="pin-key" onclick="pressPin('0')">0</button>
+          <button class="pin-key" onclick="delPin()">⌫</button>
+        </div>
+        <div class="pin-err" id="pinErr"></div>
+        <div class="small muted" style="margin-top:8px">Default kode template ini: <b>${esc(t.pin||'1234')}</b></div>
+      </div>`;
+  } else if(stageName==='envelope'){
+    el.innerHTML=`
+      <div class="exp-pill">PREVIEW</div>
+      <h1 class="env-title">${esc(t.envTitle||'Eh, aku mau ngomong sesuatu')}</h1>
+      <p class="env-sub">${esc(t.envSub||'Tap seal ini sekali aja.')}</p>
+      <div class="env-wrap" id="envWrap" onclick="openEnvAnim()">
+        <div class="env-flap"></div>
+        <div class="wax-seal">${t.flower||'✿'}</div>
+      </div>`;
+  } else if(stageName==='whisper'){
+    const wList=t.whispers&&t.whispers.length?t.whispers:['...'];
+    const txt=wList[whisperIdx]||wList[0];
+    el.innerHTML=`
+      <div class="paper-card">
+        <div class="whisper-counter">bisik-bisik ${whisperIdx+1}/${wList.length}</div>
+        <div class="whisper-text">${esc(txt)}</div>
+        <button class="exp-btn" onclick="nextWhisper()">${whisperIdx<wList.length-1?'Lanjut, aku siap':'Oke, aku siap buka!'}</button>
+      </div>`;
+  } else if(stageName==='scroll_closed'){
+    el.innerHTML=`
+      <div class="scroll-closed" onclick="nextExp()">
+        <div class="scroll-roll"></div>
+        <div class="scroll-body-mini"><div class="scroll-mini-seal">${t.flower||'✿'}</div></div>
+        <div class="scroll-roll"></div>
+      </div>
+      <div class="script" style="font-size:32px;font-weight:700;color:#5a4542;margin-top:26px">tap buat buka surat</div>`;
+  } else if(stageName==='scroll_open'){
+    el.innerHTML=`
+      <div class="scroll-open-wrap">
+        <div class="scroll-roll"></div>
+        <div class="scroll-open-paper">
+          <div class="script" style="text-align:center;color:#bd7484;font-size:21px">${esc(t.scrollEyebrow||'dari Aku')}</div>
+          <h2 class="script" style="text-align:center;font-size:36px;margin:2px 0 12px;color:#523f3c;line-height:1.1">${esc(t.scrollTitle||t.title)}</h2>
+          <div class="script" style="font-size:22px;color:#523f3c;margin-bottom:8px">Dear ${esc(t.to||'Kamu')},</div>
+          <div class="letter-scroll-box">${esc(t.text)}</div>
+          <div style="text-align:center;margin-top:18px"><button class="exp-btn" onclick="nextExp()">Oke, lanjut</button></div>
+        </div>
+      </div>`;
+  } else if(stageName==='mission'){
+    const loops=t.noLoop&&t.noLoop.length?t.noLoop:['Yakin?'];
+    const msg=noCount>0?loops[(noCount-1)%loops.length]:'';
+    el.innerHTML=`
+      <div class="paper-card" style="transform:rotate(0.5deg)">
+        <div class="script" style="font-size:21px;color:#bd7484;font-weight:700">${esc(t.missionEyebrow||'mini mission buat Kamu')}</div>
+        <h2 class="script" style="font-size:44px;line-height:1.1;color:#513e3a;margin:10px 0 14px">${esc(t.missionQ||'Mau jadi pacarku?')}</h2>
+        ${msg?`<div style="font-size:13px;color:#b8586e;font-weight:600;margin-bottom:14px">${esc(msg)}</div>`:''}
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="exp-btn" onclick="nextExp()">${esc(t.yesText||'Iya, gas')}</button>
+          <button class="exp-btn-light" onclick="noCount++;renderExpStage()">${esc(t.noText||'Mikir dulu')}</button>
+        </div>
+      </div>`;
+  } else if(stageName==='scan'){
+    el.innerHTML=`
+      <h1 class="env-title">${esc(t.scanTitle||'scan dulu biar sah')}</h1>
+      <p class="env-sub">${esc(t.scanSub||'Jawaban Kamu masuk ruang pemeriksaan. Kalau cahayanya selesai, sertifikatnya langsung keluar.')}</p>
+      <div class="scan-box" id="scanBox" onclick="startScan()">
+        <div class="scan-beam"></div>
+        <div class="scan-heart">💗</div>
+        <div class="scan-pill" id="scanPill">TAP TO SCAN</div>
+      </div>`;
+  } else if(stageName==='cert'){
+    el.innerHTML=`
+      <div class="cert-card">
+        <div class="script" style="font-size:20px;color:#bd7484;font-weight:700">${esc(t.certEyebrow||'hasil scan: valid')}</div>
+        <h2 class="script" style="font-size:44px;line-height:1.05;color:#513e3a;margin:6px 0 12px">${esc(t.certTitle||'Sertifikat Jadi Kita')}</h2>
+        <div class="script" style="font-size:21px;line-height:1.4;color:#5a4643">${esc(t.certText)}</div>
+        <div class="cert-stamp">♡</div>
+        <div class="small muted">Dari ${esc(t.from||'Aku')}, buat ${esc(t.to||'Kamu')}. Simpan baik-baik ya.</div>
+        <div class="cert-note">Screenshot ini, terus kirim ke ${esc(t.from||'Aku')}.</div>
+        <div><button class="exp-btn" onclick="nextExp()">Lanjut ke bouquet</button></div>
+      </div>`;
+  } else if(stageName==='bouquet'){
+    const notes=t.bouquetNotes||['Rose · Deep love','Tulip · Sweet memory',"Baby's breath · Everlasting"];
+    el.innerHTML=`
+      <div class="bouquet-visual" id="bouquetVis" onclick="this.classList.remove('sway');void this.offsetWidth;this.classList.add('sway')">💐</div>
+      <div class="bouquet-card">
+        <div class="exp-pill" style="color:#a85568">${esc(t.bouquetEyebrow||'ROMANTIS')}</div>
+        <h2 class="serif" style="font-size:28px;color:#5e2230;margin:0 0 10px">${esc(t.bouquetTitle||'Eternal Love untuk Kamu')}</h2>
+        <p class="small muted" style="line-height:1.6;margin:0 0 14px">${esc(t.bouquetDesc||'')}</p>
+        <div>${notes.map(n=>`<span class="mean-pill">${esc(n)}</span>`).join('')}</div>
+        <div class="small muted" style="margin:14px 0 18px">Ketuk buketnya, terus ayun-ayun ♡</div>
+        <button class="exp-btn" onclick="${expIdx<expSeq.length-1?'triggerFlowerAndNext()':'closeExperience()'}">${expIdx<expSeq.length-1?'Buka Kado & Momen →':'Kembali'}</button>
+      </div>`;
+  } else if(stageName==='gift'){
+    el.innerHTML=`
+      <div class="exp-pill">SATU KEJUTAN LAGI</div>
+      <h1 class="env-title">Ada kado kecil buat kamu</h1>
+      <p class="env-sub">Tap kotak kadonya buat lihat semua momen yang aku simpan.</p>
+      <div class="gift-btn-wrap" onclick="nextExp()"><span class="gift-big">${t.gift||'🎁'}</span></div>
+      <div><button class="exp-btn" onclick="nextExp()">Buka Kado</button></div>`;
+  } else if(stageName==='moments'){
+    const pics=(t.photos&&t.photos.length)?t.photos:[null,null,null,null];
+    el.innerHTML=`
+      <div class="exp-pill">GALERI MOMEN</div>
+      <h1 class="env-title" style="margin-bottom:6px">Momen kita ✨</h1>
+      <div class="moments-grid">
+        ${pics.map((src,i)=>`
+          <div class="polaroid" style="--rot:${i%2===0?'-2.5deg':'2.5deg'}">
+            ${src?`<img src="${src}">`:`<div class="polaroid-ph">${['📸','🌸','💖','✨'][i%4]}</div>`}
+            <span>Momen #${i+1}</span>
+          </div>`).join('')}
+      </div>
+      <button class="exp-btn" style="margin-top:12px" onclick="closeExperience()">Kembali</button>`;
+  }
+}
+
+function pressPin(d){
+  if(pinBuf.length>=4)return;
+  pinBuf+=d;
+  const dots=document.getElementById('pinDots');
+  if(dots){dots.innerHTML=[0,1,2,3].map(i=>`<span class="pin-dot ${i<pinBuf.length?'filled':''}"></span>`).join('')}
+  if(pinBuf.length===4){
+    if(pinBuf===(expItem.pin||'1234')){
+      document.getElementById('pinErr').textContent='';
+      triggerFlowerAndNext();
+    } else {
+      document.getElementById('pinErr').textContent='Kode salah, coba lagi ya!';
+      if(dots){dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake')}
+      setTimeout(()=>{pinBuf='';if(dots)dots.innerHTML=[0,1,2,3].map(()=>`<span class="pin-dot"></span>`).join('')},450);
+    }
+  }
+}
+function delPin(){
+  pinBuf=pinBuf.slice(0,-1);
+  const dots=document.getElementById('pinDots');
+  if(dots){dots.innerHTML=[0,1,2,3].map(i=>`<span class="pin-dot ${i<pinBuf.length?'filled':''}"></span>`).join('')}
+}
+function openEnvAnim(){
+  const w=document.getElementById('envWrap');
+  if(w)w.classList.add('opening');
+  setTimeout(()=>nextExp(),550);
+}
+function nextWhisper(){
+  const wList=expItem.whispers&&expItem.whispers.length?expItem.whispers:['...'];
+  if(whisperIdx<wList.length-1){whisperIdx++;renderExpStage()}
+  else{nextExp()}
+}
+function startScan(){
+  const b=document.getElementById('scanBox'),p=document.getElementById('scanPill');
+  if(!b||b.classList.contains('scanning'))return;
+  b.classList.add('scanning');
+  if(p)p.textContent='SCANNING...';
+  setTimeout(()=>{if(p)p.textContent='VALID ✓'},1250);
+  setTimeout(()=>nextExp(),1800);
+}
+function triggerFlowerAndNext(){
+  const cur=document.getElementById('flowerCurtain');
+  const flowers=['🌸','🌺','🌷','🌹','💮','🌼','💐'];
+  let html='';
+  for(let i=0;i<36;i++){
+    const f=flowers[i%flowers.length];
+    const left=Math.random()*96-4;
+    const top=Math.random()*96-4;
+    const size=46+Math.random()*64;
+    const delay=(Math.random()*0.45).toFixed(2);
+    html+=`<span class="bloom-item" style="left:${left}%;top:${top}%;font-size:${size}px;animation-delay:${delay}s">${f}</span>`;
+  }
+  cur.innerHTML=html;
+  cur.classList.remove('show');void cur.offsetWidth;cur.classList.add('show');
+  setTimeout(()=>nextExp(),950);
+  setTimeout(()=>cur.classList.remove('show'),2650);
+}
+
+renderTemplates();
+</script>
+</body>
+</html>
