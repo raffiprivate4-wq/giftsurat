@@ -398,6 +398,77 @@ footer .brand{font-size:25px}
 
 @media(max-width:850px){nav{gap:0}nav button{padding:9px;font-size:11px}.template-grid,.history-grid{grid-template-columns:repeat(2,1fr)}.editor-layout{grid-template-columns:1fr}.preview-card{position:static;grid-row:1}.features{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 16px}.brand{font-size:25px}nav{width:100%;justify-content:space-between;order:2}nav button{font-size:10px;padding:8px}.topbar>.gold-btn{padding:10px 14px;font-size:12px}.hero{min-height:540px}.hero p{font-size:15px}.section{padding:48px 18px}.section h2{font-size:30px}.template-grid,.history-grid{grid-template-columns:1fr;padding:0 16px}.gallery-top h1{font-size:34px}.editor-wrap{padding:0 15px}.panel{padding:18px}.publish-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.choice-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== ENHANCED INTERACTIVE EXPERIENCE BACKGROUNDS & THEMES ===== */
+.exp-overlay{
+  background:radial-gradient(circle at 20% 20%, var(--exp-bg1,#ffe8ee) 0%, var(--exp-bg2,#f8e4d9) 52%, var(--exp-bg3,#ead0dc) 100%) !important;
+  color:var(--exp-ink,#4f3e3b);
+  transition:background .6s ease;
+}
+.exp-bg-fx{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:101;
+}
+.fx-orb{
+  position:absolute;border-radius:50%;filter:blur(48px);opacity:.48;
+  animation:orbDrift 12s ease-in-out infinite alternate;
+}
+.fx-orb.o1{width:280px;height:280px;top:-60px;left:-70px;background:var(--exp-orb1,#ff9eb5)}
+.fx-orb.o2{width:320px;height:320px;bottom:-80px;right:-70px;background:var(--exp-orb2,#f5c98e);animation-delay:-4s}
+.fx-orb.o3{width:200px;height:200px;top:40%;left:62%;background:var(--exp-orb3,#d998b8);animation-delay:-7s}
+@keyframes orbDrift{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(38px,26px) scale(1.18)}
+}
+.fx-float{
+  position:absolute;bottom:-40px;opacity:.45;
+  animation:riseUp linear infinite;
+  filter:drop-shadow(0 6px 10px #00000018);
+}
+@keyframes riseUp{
+  0%{transform:translateY(0) rotate(0deg) scale(.85);opacity:0}
+  12%{opacity:.52}
+  88%{opacity:.45}
+  100%{transform:translateY(-115vh) rotate(28deg) scale(1.15);opacity:0}
+}
+.fx-sparkle{
+  position:absolute;width:6px;height:6px;border-radius:50%;background:#ffffff;
+  box-shadow:0 0 12px 3px #fff8;
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.6)}50%{opacity:.95;transform:scale(1.35)}}
+.exp-stage{z-index:105}
+.exp-topbar{z-index:112}
+
+/* Dynamic Theme Palettes per Template Category */
+.exp-overlay.theme-love{--exp-bg1:#ffe4ec;--exp-bg2:#fff0f4;--exp-bg3:#f4cad8;--exp-orb1:#ff8da8;--exp-orb2:#ffc2d1;--exp-orb3:#e699b8;--exp-ink:#4e2c36}
+.exp-overlay.theme-rose{--exp-bg1:#4b1b2d;--exp-bg2:#2d111c;--exp-bg3:#1c0b12;--exp-orb1:#a83254;--exp-orb2:#d99a5b;--exp-orb3:#7d2642;--exp-ink:#fff2f4}
+.exp-overlay.theme-rose .env-title,.exp-overlay.theme-rose .env-sub,.exp-overlay.theme-rose .exp-pill,.exp-overlay.theme-rose .scroll-caption{color:#ffe6ec}
+.exp-overlay.theme-gold{--exp-bg1:#fff4dc;--exp-bg2:#ffe5e9;--exp-bg3:#f7d5b5;--exp-orb1:#f5c56c;--exp-orb2:#f29ca8;--exp-orb3:#ffe0a3;--exp-ink:#4f352b}
+.exp-overlay.theme-sage{--exp-bg1:#e6f2e8;--exp-bg2:#fbf5e6;--exp-bg3:#d7e5cf;--exp-orb1:#a9cfb0;--exp-orb2:#e8d399;--exp-orb3:#c4dec9;--exp-ink:#324236}
+.exp-overlay.theme-lavender{--exp-bg1:#efe4f7;--exp-bg2:#fbeaf0;--exp-bg3:#e0d0f0;--exp-orb1:#c9a3e8;--exp-orb2:#f0b1c8;--exp-orb3:#d8c2f2;--exp-ink:#412f4c}
+.exp-overlay.theme-sky{--exp-bg1:#dcecf9;--exp-bg2:#f7eef5;--exp-bg3:#d2e2f2;--exp-orb1:#94c2f0;--exp-orb2:#f2b8cf;--exp-orb3:#c4daf5;--exp-ink:#2f3c4e}
+
+/* Keep cards readable on dark rose theme */
+.theme-rose .paper-card,.theme-rose .cert-card,.theme-rose .bouquet-card,.theme-rose .pin-card,.theme-rose .scroll-open-paper{color:#4f3e3b}
+
+/* Upgraded QR container so it never fails to render */
+.heart-qr{
+  width:236px;height:236px;margin:14px auto 0;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 50% 42%,#ffd6df,#ffb5c8 68%,#f58da8);
+  clip-path:path("M 118 220 C 96 198 14 138 14 70 C 14 22 72 6 118 54 C 164 6 222 22 222 70 C 222 138 140 198 118 220 Z");
+  box-shadow:0 12px 28px #bd718540;
+}
+.heart-qr #qrcode{background:#fff;padding:10px;border-radius:10px;display:grid;place-items:center;width:136px;height:136px;box-shadow:0 4px 12px #3515211c}
+.heart-qr #qrcode img,.heart-qr #qrcode canvas{display:block!important;width:116px!important;height:116px!important}
+.heart-qr #qrcode img{margin:auto}
+
+/* Live URL preview pill in editor */
+.slug-preview-pill{
+  margin-top:8px;padding:9px 13px;border-radius:11px;background:#fbf3f1;border:1px solid var(--line);
+  font-size:12px;color:#6e4b56;word-break:break-all;
+}
+.slug-preview-pill b{color:var(--wine)}
+
 </style>
 </head>
 <body>
@@ -480,6 +551,7 @@ footer .brand{font-size:25px}
 
 <!-- FULLSCREEN INTERACTIVE EXPERIENCE (LAUBLOOM STYLE) -->
 <div class="exp-overlay" id="expOverlay">
+  <div class="exp-bg-fx" id="expBgFx"></div>
   <div class="exp-topbar">
     <button onclick="closeExperience()">✕ Tutup</button>
     <button id="expStepBadge" style="pointer-events:none;background:#fffaf7;color:#8c6e6a">1 / 8</button>
@@ -934,7 +1006,12 @@ function renderEditor(){
     <div class="field"><label>Nama penerima</label><input value="${esc(draft.to)}" oninput="draft.to=this.value;updatePreview()"></div>
     <div class="field"><label>Judul gulungan surat</label><input value="${esc(draft.scrollTitle)}" oninput="draft.scrollTitle=this.value;draft.title=this.value;updatePreview()"></div>
     <div class="field"><label>Isi surat (setelah gulungan dibuka)</label><textarea oninput="draft.text=this.value;updatePreview()">${esc(draft.text)}</textarea></div>
-    <div class="field"><label>Nama pengirim</label><input value="${esc(draft.from)}" oninput="draft.from=this.value;updatePreview()"></div>`;
+    <div class="field"><label>Nama pengirim</label><input value="${esc(draft.from)}" oninput="draft.from=this.value;updatePreview()"></div>
+    <div class="field">
+      <label>Nama samping website (link tujuan)</label>
+      <input value="${esc(draft.slug)}" oninput="draft.slug=slugify(this.value);const sp=document.getElementById('slugLivePreview');if(sp)sp.textContent=makeUrl(draft.slug||'kamu')" placeholder="contoh: kamu">
+      <div class="slug-preview-pill">Link nanti: <b id="slugLivePreview">${esc(makeUrl(draft.slug||'kamu'))}</b></div>
+    </div>`;
   } else if(step===1){
     p.innerHTML=`<h3>💌 Edit 5 Slide Bisik-bisik & Pertanyaan</h3>
     <p class="muted small">Semua teks yang muncul sebelum gulungan surat terbuka bisa di-edit di sini.</p>
@@ -1027,11 +1104,39 @@ function renderHistory(){
 function showPublishedFromHistory(id){let x=getHistory().find(a=>a.id===id);if(!x)return;currentId=id;loadingThen(()=>{go('publish');showPublished(x)})}
 function showPublished(x){document.getElementById('slugInput').value=x.slug;document.getElementById('publishedLink').textContent=makeUrl(x.slug);makeQR(makeUrl(x.slug))}
 function slugify(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,45)}
-function makeUrl(slug){return location.protocol==='file:'?'https://domain-kamu.com/'+slug:location.origin+'/'+slug}
+function makeUrl(slug){const clean=slugify(slug)||'kamu';return 'https://giftsurat.vercel.app/'+clean}
 function updateSlug(){let x=getHistory().find(a=>a.id===currentId);if(!x)return;let s=slugify(document.getElementById('slugInput').value)||x.id;let arr=getHistory();let ix=arr.findIndex(a=>a.id===currentId);arr[ix].slug=s;localStorage.setItem('giftsurat_history',JSON.stringify(arr));document.getElementById('publishedLink').textContent=makeUrl(s);makeQR(makeUrl(s))}
-function makeQR(url){let q=document.getElementById('qrcode');q.innerHTML='';if(window.QRCode)new QRCode(q,{text:url,width:180,height:180,colorDark:'#351521',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});else q.textContent='QR library perlu internet'}
+function makeQR(url){
+  let q=document.getElementById('qrcode');
+  if(!q)return;
+  q.innerHTML='';
+  try{
+    if(window.QRCode){
+      new QRCode(q,{text:url,width:116,height:116,colorDark:'#351521',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      setTimeout(()=>{if(!q.querySelector('canvas')&&!q.querySelector('img'))fallbackQRImg(q,url)},150);
+    } else {
+      fallbackQRImg(q,url);
+    }
+  }catch(e){
+    fallbackQRImg(q,url);
+  }
+}
+function fallbackQRImg(q,url){
+  const img=document.createElement('img');
+  img.alt='QR '+url;
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=351521&bgcolor=ffffff&data='+encodeURIComponent(url);
+  img.crossOrigin='anonymous';
+  q.innerHTML='';
+  q.appendChild(img);
+}
 function copyLink(){let s=document.getElementById('publishedLink').textContent;navigator.clipboard?.writeText(s).then(()=>toast('Link disalin!')).catch(()=>toast(s))}
-function downloadQR(){let c=document.querySelector('#qrcode canvas');if(!c){toast('QR belum tersedia');return}let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='GiftSurat-QR.png';a.click()}
+function downloadQR(){
+  let c=document.querySelector('#qrcode canvas');
+  if(c){let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='GiftSurat-QR.png';a.click();return}
+  let img=document.querySelector('#qrcode img');
+  if(img&&img.src){let a=document.createElement('a');a.href=img.src;a.download='GiftSurat-QR.png';a.target='_blank';a.click();return}
+  toast('QR belum tersedia');
+}
 function openPublished(){let x=getHistory().find(a=>a.id===currentId);if(x)launchExperience(x)}
 function previewSaved(id){let x=getHistory().find(a=>a.id===id);if(x)launchExperience(x)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1047,7 +1152,9 @@ function launchExperience(item){
   expSeq.push('envelope','whisper','scroll_closed','scroll_open','mission','scan','cert','bouquet');
   if(item.hasPhotos||(item.photos&&item.photos.length)){expSeq.push('gift','moments')}
   expIdx=0;whisperIdx=0;pinBuf='';noCount=0;
-  document.getElementById('expOverlay').classList.add('show');
+  const ov=document.getElementById('expOverlay');
+  applyExpTheme(item);
+  ov.classList.add('show');
   renderExpStage();
 }
 function closeExperience(){document.getElementById('expOverlay').classList.remove('show')}
@@ -1241,6 +1348,50 @@ function triggerFlowerAndNext(){
   setTimeout(()=>nextExp(),950);
   setTimeout(()=>cur.classList.remove('show'),2650);
 }
+
+
+function applyExpTheme(t){
+  const ov=document.getElementById('expOverlay');
+  const fx=document.getElementById('expBgFx');
+  if(!ov||!fx)return;
+  ov.classList.remove('theme-love','theme-rose','theme-gold','theme-sage','theme-lavender','theme-sky');
+  const map={
+    mawar:'theme-rose',anniv:'theme-rose',
+    pesta:'theme-gold',harapan:'theme-gold',wisuda:'theme-gold',
+    sahabat:'theme-sage',keluarga:'theme-sage',
+    perpisahan:'theme-lavender',maaf:'theme-lavender',
+    kangen:'theme-sky',semangat:'theme-sky'
+  };
+  ov.classList.add(map[t.id]||map[t.template]||'theme-love');
+
+  const icons=[t.flower||'🌸','✨','💗','✿',t.emoji||'💌','🌷'];
+  let html='<div class="fx-orb o1"></div><div class="fx-orb o2"></div><div class="fx-orb o3"></div>';
+  for(let i=0;i<18;i++){
+    const ic=icons[i%icons.length];
+    const left=(Math.random()*96).toFixed(1);
+    const size=18+Math.floor(Math.random()*22);
+    const dur=(9+Math.random()*11).toFixed(1);
+    const delay=(-Math.random()*14).toFixed(1);
+    html+=`<span class="fx-float" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:${delay}s">${ic}</span>`;
+  }
+  for(let i=0;i<22;i++){
+    const left=(Math.random()*98).toFixed(1);
+    const top=(Math.random()*98).toFixed(1);
+    const delay=(Math.random()*3).toFixed(2);
+    html+=`<span class="fx-sparkle" style="left:${left}%;top:${top}%;animation-delay:${delay}s"></span>`;
+  }
+  fx.innerHTML=html;
+}
+
+// Auto-open saved letter when visiting /<slug> on hosting (e.g. https://giftsurat.vercel.app/kamu)
+(function checkSlugRoute(){
+  try{
+    const pathSlug=(location.pathname||'').replace(/^\/+|\/+$/g,'');
+    if(!pathSlug||pathSlug==='index.html')return;
+    const found=getHistory().find(x=>x.slug===pathSlug);
+    if(found){setTimeout(()=>launchExperience(found),300)}
+  }catch(e){}
+})();
 
 renderTemplates();
 </script>
