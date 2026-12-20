@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,11 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <!-- Favicon / Icon Tab Browser -->
-  <link rel="icon" type="image/jpeg" sizes="32x32" href="https://e.top4top.io/s_400539fiw1.jpg">
-  <link rel="icon" type="image/jpeg" sizes="192x192" href="https://e.top4top.io/s_400539fiw1.jpg">
-  <link rel="shortcut icon" href="https://e.top4top.io/s_400539fiw1.jpg">
-  <link rel="apple-touch-icon" href="https://e.top4top.io/s_400539fiw1.jpg">
+  <!-- Favicon / Icon Tab Browser (Instant SVG fallback + Remote Top4top sync) -->
+  <link id="fav-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23421d2c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f6d9df'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E">
+  <link id="fav-ico" rel="icon" type="image/jpeg" sizes="32x32" href="https://e.top4top.io/s_400539fiw1.jpg?v=20261220">
+  <link id="fav-192" rel="icon" type="image/jpeg" sizes="192x192" href="https://e.top4top.io/s_400539fiw1.jpg?v=20261220">
+  <link id="fav-shortcut" rel="shortcut icon" href="https://e.top4top.io/s_400539fiw1.jpg?v=20261220">
+  <link id="fav-apple" rel="apple-touch-icon" href="https://e.top4top.io/s_400539fiw1.jpg?v=20261220">
 <style>
 :root{
   --wine:#4a2031;--wine2:#351521;--rose:#bd7185;--pink:#f2dce0;--cream:#fff8f0;
@@ -475,11 +480,49 @@ footer .brand{font-size:25px}
 }
 .slug-preview-pill b{color:var(--wine)}
 
+
+/* ===== V4 UPGRADES: BRAND LOGO, PER-TEMPLATE ANIMATIONS, QRIS/QR ENGINE ===== */
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand-logo{
+  width:38px;height:38px;object-fit:contain;border-radius:10px;
+  background:#fff4f0;padding:2px;flex-shrink:0;box-shadow:0 4px 12px #00000028;
+}
+.art{transition:transform .35s ease,filter .35s ease}
+.template-card:hover .art{filter:saturate(1.18)}
+.art.rose .emoji{animation:pulseRose 2.4s ease-in-out infinite}
+.art.birthday .emoji{animation:bounceParty 1.8s ease-in-out infinite}
+.art.secret .emoji{animation:lockWiggle 3s ease-in-out infinite}
+.art.anniv .emoji{animation:heartBeat 1.5s ease-in-out infinite}
+.art.miss .emoji{animation:cloudDrift 3.6s ease-in-out infinite}
+.art.grad .emoji{animation:gradLift 2.6s ease-in-out infinite}
+.art.wish .emoji{animation:starTwinkle 2.2s ease-in-out infinite}
+.art.friend .emoji{animation:friendTilt 2.8s ease-in-out infinite}
+.art.family .emoji{animation:warmGlow 3.2s ease-in-out infinite}
+.art.apology .emoji{animation:peaceFloat 3.4s ease-in-out infinite}
+@keyframes pulseRose{0%,100%{transform:scale(1)}50%{transform:scale(1.14) rotate(-5deg)}}
+@keyframes bounceParty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(6deg)}}
+@keyframes lockWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(1.04)}}
+@keyframes cloudDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+@keyframes gradLift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes starTwinkle{0%,100%{transform:scale(.95) rotate(0)}50%{transform:scale(1.16) rotate(16deg)}}
+@keyframes friendTilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+@keyframes warmGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes peaceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.site-prefix-row{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+@media(max-width:560px){.site-prefix-row{grid-template-columns:1fr}}
+.flower-ring{display:flex;justify-content:center;gap:8px;margin:8px 0 4px;font-size:22px}
+.flower-ring span{display:inline-block;animation:petalSpin 4.5s ease-in-out infinite}
+.flower-ring span:nth-child(2){animation-delay:.4s}
+.flower-ring span:nth-child(3){animation-delay:.8s}
+@keyframes petalSpin{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(14deg)}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="#" onclick="go('home')">✿ Gift<span>Surat</span></a>
+<a class="brand" href="#" onclick="go('home')"><img src="https://e.top4top.io/s_400539fiw1.jpg" alt="Logo GiftSurat" class="brand-logo" onerror="this.style.display='none'">✿ Gift<span>Surat</span></a>
 <nav>
 <button id="nav-home" class="active" onclick="go('home')">HOME</button>
 <button id="nav-templates" onclick="go('templates')">TEMPLATE</button>
@@ -544,13 +587,16 @@ footer .brand{font-size:25px}
 <section id="page-publish" class="page">
 <div class="publish-wrap"><div class="publish-box">
 <div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">SURAT SIAP DIBAGIKAN</div><h1 class="serif" style="font-size:40px;margin:16px 0 8px">Kado kamu sudah terbit!</h1><p class="muted">Simpan link dan QR ini untuk membagikan suratmu kepada orang tersayang.</p>
-<div class="publish-grid"><div><h3 class="serif">Link surat</h3><div class="linkbox"><code id="publishedLink"></code><button class="copy" onclick="copyLink()">Salin</button></div><div class="field" style="margin-top:17px"><label>Nama link / request</label><input id="slugInput" placeholder="contoh: untuk-kamu" oninput="updateSlug()"></div><p class="note">Alamat ini adalah tautan lokal/demo sampai website dipasang pada hosting dan backend publik.</p><button class="dark-btn" style="width:100%" onclick="openPublished()">Buka surat interaktif ✨</button></div>
+<div class="publish-grid"><div><h3 class="serif">Link surat</h3><div class="linkbox"><code id="publishedLink"></code><button class="copy" onclick="copyLink()">Salin</button></div><div class="site-prefix-row" style="margin-top:17px">
+  <div class="field" style="margin:0"><label>Nama website</label><input id="siteNameInput" placeholder="giftkado" oninput="updateSlug()"></div>
+  <div class="field" style="margin:0"><label>Nama sampingnya</label><input id="slugInput" placeholder="contoh" oninput="updateSlug()"></div>
+</div><p class="note">Alamat ini adalah tautan lokal/demo sampai website dipasang pada hosting dan backend publik.</p><button class="dark-btn" style="width:100%" onclick="openPublished()">Buka surat interaktif ✨</button></div>
 <div style="text-align:center"><h3 class="serif">QR Love kamu</h3><div class="heart-qr"><div id="qrcode"></div></div><p class="note">QR berpola hati dekoratif dengan kode QR di tengah agar tetap dapat dipindai.</p><button class="outline" onclick="downloadQR()">Unduh QR</button></div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><button class="primary" onclick="go('history')">Lihat riwayat</button><button class="outline" onclick="go('templates')">Buat surat lainnya</button></div>
 </div></div>
 </section>
 </main>
-<footer><a class="brand" href="#" onclick="go('home')">✿ Gift<span>Surat</span></a><p class="small">Satu surat, sejuta rasa. Dibuat dengan sepenuh hati. ♡</p></footer>
+<footer><a class="brand" href="#" onclick="go('home')" style="justify-content:center"><img src="https://e.top4top.io/s_400539fiw1.jpg" alt="Logo GiftSurat" class="brand-logo" onerror="this.style.display='none'">✿ Gift<span>Surat</span></a><p class="small">Satu surat, sejuta rasa. Dibuat dengan sepenuh hati. ♡</p></footer>
 
 <!-- MODAL -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div class="eyebrow" style="background:#f5e6e7;color:#865262;border-color:#ead5d9">SECUIL RASA</div><h2 id="modalTitle">Contoh surat</h2><div id="modalContent" class="modal-text"></div><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="dark-btn" onclick="selectFromModal()">Pilih template ini</button><button class="outline" onclick="previewInteractiveFromModal()">Coba animasi</button><button class="outline" onclick="closeModal()">Tutup</button></div></div></div>
@@ -924,7 +970,7 @@ const templates=[
 const categories=['Semua','Cinta','Romantis','Ulang Tahun','Kenangan','Permintaan maaf','Persahabatan','Keluarga','Motivasi','Perpisahan'];
 let activeCat='Semua',selected=null,step=0,modalTemplate=null,currentId=null;
 let draft={
-  to:'',from:'',title:'',text:'',flower:'🌷',gift:'🎁',slug:'',
+  to:'',from:'',title:'',text:'',flower:'🌷',gift:'🎁',siteName:'giftkado',slug:'',
   pin:'1234',pinHint:'hayolo, apa yaa kode nyaa',hasPin:false,
   envTitle:'',envSub:'',whispers:['','','','',''],
   scrollEyebrow:'dari Aku',scrollTitle:'',
@@ -985,7 +1031,7 @@ function chooseTemplate(id){
   selected=templates.find(t=>t.id===id);
   draft={
     to:selected.to,from:selected.from,title:selected.title,text:selected.text,
-    flower:selected.flower,gift:selected.gift,slug:'',
+    flower:selected.flower,gift:selected.gift,siteName:'giftkado',slug:'',
     pin:selected.pin||'1234',pinHint:selected.pinHint||'hayolo, apa yaa kode nyaa',hasPin:!!selected.hasPin,
     envTitle:selected.envTitle,envSub:selected.envSub,
     whispers:[...selected.whispers],
@@ -1014,9 +1060,12 @@ function renderEditor(){
     <div class="field"><label>Isi surat (setelah gulungan dibuka)</label><textarea oninput="draft.text=this.value;updatePreview()">${esc(draft.text)}</textarea></div>
     <div class="field"><label>Nama pengirim</label><input value="${esc(draft.from)}" oninput="draft.from=this.value;updatePreview()"></div>
     <div class="field">
-      <label>Nama samping website (link tujuan)</label>
-      <input value="${esc(draft.slug)}" oninput="draft.slug=slugify(this.value);const sp=document.getElementById('slugLivePreview');if(sp)sp.textContent=makeUrl(draft.slug||'kamu')" placeholder="contoh: kamu">
-      <div class="slug-preview-pill">Link nanti: <b id="slugLivePreview">${esc(makeUrl(draft.slug||'kamu'))}</b></div>
+      <label>Request nama website & sampingnya (wajib bisa di semua device)</label>
+      <div class="site-prefix-row">
+        <input value="${esc(draft.siteName||'giftkado')}" oninput="draft.siteName=slugify(this.value)||'giftkado';const sp=document.getElementById('slugLivePreview');if(sp)sp.textContent=makeUrl(draft.slug||'contoh',draft.siteName)" placeholder="nama web: giftkado">
+        <input value="${esc(draft.slug)}" oninput="draft.slug=slugify(this.value);const sp=document.getElementById('slugLivePreview');if(sp)sp.textContent=makeUrl(draft.slug||'contoh',draft.siteName)" placeholder="sampingnya: contoh">
+      </div>
+      <div class="slug-preview-pill">Link nanti: <b id="slugLivePreview">${esc(makeUrl(draft.slug||'contoh',draft.siteName))}</b></div>
     </div>`;
   } else if(step===1){
     p.innerHTML=`<h3>💌 Edit 5 Slide Bisik-bisik & Pertanyaan</h3>
@@ -1108,10 +1157,32 @@ function renderHistory(){
   el.innerHTML=arr.map(x=>`<article class="history-card"><div class="mini">${(templates.find(t=>t.id===x.template)||{}).emoji||'💌'} ${x.flower||''}</div><h3>${esc(x.title)}</h3><div class="muted small">Untuk ${esc(x.to)} · ${new Date(x.created).toLocaleDateString('id-ID')}</div><div class="tags" style="margin-top:10px"><span class="tag">Terbit</span>${x.hasPin?'<span class="tag">🔐 PIN</span>':''}<span class="tag">/${esc(x.slug)}</span></div><div class="history-actions"><button onclick="showPublishedFromHistory('${x.id}')">Link & QR</button><button onclick="previewSaved('${x.id}')">Buka animasi</button></div></article>`).join('');
 }
 function showPublishedFromHistory(id){let x=getHistory().find(a=>a.id===id);if(!x)return;currentId=id;loadingThen(()=>{go('publish');showPublished(x)})}
-function showPublished(x){document.getElementById('slugInput').value=x.slug;document.getElementById('publishedLink').textContent=makeUrl(x.slug);makeQR(makeUrl(x.slug))}
+function showPublished(x){
+  const site=slugify(x.siteName||'giftkado')||'giftkado';
+  const sl=slugify(x.slug||'contoh')||'contoh';
+  document.getElementById('siteNameInput').value=site;
+  document.getElementById('slugInput').value=sl;
+  const url=makeUrl(sl,site);
+  document.getElementById('publishedLink').textContent=url;
+  makeQR(url);
+}
 function slugify(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,45)}
-function makeUrl(slug){const clean=slugify(slug)||'kamu';return 'https://giftsurat.vercel.app/'+clean}
-function updateSlug(){let x=getHistory().find(a=>a.id===currentId);if(!x)return;let s=slugify(document.getElementById('slugInput').value)||x.id;let arr=getHistory();let ix=arr.findIndex(a=>a.id===currentId);arr[ix].slug=s;localStorage.setItem('giftsurat_history',JSON.stringify(arr));document.getElementById('publishedLink').textContent=makeUrl(s);makeQR(makeUrl(s))}
+function makeUrl(slug,siteName){
+  const site=slugify(siteName||draft.siteName||'giftkado')||'giftkado';
+  const clean=slugify(slug)||'contoh';
+  return 'https://'+site+'/'+clean+'.vercel.app';
+}
+function updateSlug(){
+  let x=getHistory().find(a=>a.id===currentId);if(!x)return;
+  let site=slugify(document.getElementById('siteNameInput').value)||'giftkado';
+  let s=slugify(document.getElementById('slugInput').value)||'contoh';
+  let arr=getHistory();let ix=arr.findIndex(a=>a.id===currentId);
+  arr[ix].siteName=site;arr[ix].slug=s;
+  localStorage.setItem('giftsurat_history',JSON.stringify(arr));
+  const url=makeUrl(s,site);
+  document.getElementById('publishedLink').textContent=url;
+  makeQR(url);
+}
 function makeQR(url){
   let q=document.getElementById('qrcode');
   if(!q)return;
@@ -1119,7 +1190,13 @@ function makeQR(url){
   try{
     if(window.QRCode){
       new QRCode(q,{text:url,width:116,height:116,colorDark:'#351521',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-      setTimeout(()=>{if(!q.querySelector('canvas')&&!q.querySelector('img'))fallbackQRImg(q,url)},150);
+      setTimeout(()=>{
+        const hasCanvas=q.querySelector('canvas');
+        const hasImg=q.querySelector('img');
+        if(!hasCanvas && (!hasImg || !hasImg.complete || hasImg.naturalWidth===0)){
+          fallbackQRImg(q,url);
+        }
+      },250);
     } else {
       fallbackQRImg(q,url);
     }
@@ -1266,7 +1343,7 @@ function renderExpStage(){
   } else if(stageName==='bouquet'){
     const notes=t.bouquetNotes||['Rose · Deep love','Tulip · Sweet memory',"Baby's breath · Everlasting"];
     el.innerHTML=`
-      <div class="bouquet-visual" id="bouquetVis" onclick="this.classList.remove('sway');void this.offsetWidth;this.classList.add('sway')">💐</div>
+      <div class="bouquet-visual" id="bouquetVis" onclick="this.classList.remove('sway');void this.offsetWidth;this.classList.add('sway')">💐</div><div class="flower-ring"><span>${t.flower||'🌹'}</span><span>🌸</span><span>${t.flower||'🌷'}</span></div>
       <div class="bouquet-card">
         <div class="exp-pill" style="color:#a85568">${esc(t.bouquetEyebrow||'ROMANTIS')}</div>
         <h2 class="serif" style="font-size:28px;color:#5e2230;margin:0 0 10px">${esc(t.bouquetTitle||'Eternal Love untuk Kamu')}</h2>
@@ -1399,7 +1476,31 @@ function applyExpTheme(t){
   }catch(e){}
 })();
 
+
+// Sync remote favicon into data-URI links so all browsers/devices show it reliably
+(function syncFavicon(){
+  const rawUrl='https://e.top4top.io/s_400539fiw1.jpg';
+  const probe=new Image();
+  probe.crossOrigin='anonymous';
+  probe.onload=function(){
+    try{
+      const c=document.createElement('canvas');
+      c.width=128;c.height=128;
+      const ctx=c.getContext('2d');
+      ctx.drawImage(probe,0,0,128,128);
+      const dataUrl=c.toDataURL('image/png');
+      ['fav-ico','fav-192','fav-shortcut','fav-apple'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el){el.type='image/png';el.href=dataUrl;}
+      });
+    }catch(e){}
+  };
+  probe.src=rawUrl+'?t='+Date.now();
+})();
+
 renderTemplates();
 </script>
 </body>
 </html>
+
+
